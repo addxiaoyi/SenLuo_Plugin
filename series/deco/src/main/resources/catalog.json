@@ -835,6 +835,33 @@
       ]
     },
     {
+      "id": "kaleidoscope_deco:chair",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": [
+        {
+          "inputs": [
+            "#minecraft:wool_carpets"
+          ],
+          "wand": false,
+          "sneak": -1,
+          "target": "",
+          "sounds": [],
+          "pending": true
+        },
+        {
+          "inputs": [
+            "minecraft:shears"
+          ],
+          "wand": false,
+          "sneak": -1,
+          "target": "",
+          "sounds": [],
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "kaleidoscope_deco:chili_strings_0",
       "category": "kaleidoscope_cookery_plus",
       "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/chili_strings.mcfunction",
@@ -1100,6 +1127,12 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "kaleidoscope_deco:cook_stool",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": []
     },
     {
       "id": "kaleidoscope_deco:cr_019",
@@ -9182,6 +9215,12 @@
       ]
     },
     {
+      "id": "kaleidoscope_deco:kaleidoscope/ladder",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/misc.mcfunction",
+      "rules": []
+    },
+    {
       "id": "kaleidoscope_deco:kaleidoscope_bar/artistic0",
       "category": "kaleidoscope_bar",
       "source": "src/kaleidoscope_bar/data/kaleidoscope/function/bar/index/bottles.mcfunction",
@@ -10333,6 +10372,21 @@
             "minecraft:honeycomb"
           ],
           "wand": false,
+          "sneak": -1,
+          "target": "",
+          "sounds": [],
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kaleidoscope_deco:kaleidoscope_bar/painting_waxed",
+      "category": "kaleidoscope_bar",
+      "source": "src/kaleidoscope_bar/data/kaleidoscope/function/bar/index/misc.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": true,
           "sneak": -1,
           "target": "",
           "sounds": [],
@@ -12618,6 +12672,21 @@
       ]
     },
     {
+      "id": "kaleidoscope_deco:semi_meal",
+      "category": "kaleidoscope_cookery",
+      "source": "src/kaleidoscope_cookery/data/kaleidoscope/function/cookery/index/meals.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": false,
+          "sneak": -1,
+          "target": "",
+          "sounds": [],
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "kaleidoscope_deco:skeleton_girl",
       "category": "kaleidoscope_doll",
       "source": "src/kaleidoscope_doll/data/kaleidoscope/function/doll/index/dolls.mcfunction",
@@ -13067,6 +13136,74 @@
           "target": "kaleidoscope_deco:stock_pot",
           "sounds": [
             "minecraft:block.lantern.break"
+          ],
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "kaleidoscope_deco:table_left",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": true,
+          "sneak": -1,
+          "target": "kaleidoscope_deco:table_middle",
+          "sounds": [
+            "minecraft:block.wood.place"
+          ],
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "kaleidoscope_deco:table_middle",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": true,
+          "sneak": -1,
+          "target": "kaleidoscope_deco:table_right",
+          "sounds": [
+            "minecraft:block.wood.place"
+          ],
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "kaleidoscope_deco:table_right",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": true,
+          "sneak": -1,
+          "target": "kaleidoscope_deco:table_single",
+          "sounds": [
+            "minecraft:block.wood.place"
+          ],
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "kaleidoscope_deco:table_single",
+      "category": "kaleidoscope_cookery_plus",
+      "source": "src/kaleidoscope_cookery_plus/data/kaleidoscope/function/cookery_plus/index/table.mcfunction",
+      "rules": [
+        {
+          "inputs": [],
+          "wand": true,
+          "sneak": -1,
+          "target": "kaleidoscope_deco:table_left",
+          "sounds": [
+            "minecraft:block.wood.place"
           ],
           "pending": false
         }

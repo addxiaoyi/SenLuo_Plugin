@@ -517,6 +517,26 @@ def inherit_template(definition: dict, templates: dict, trail: tuple[str, ...] =
     return merge(base, definition)
 
 
+# The waxed painting keeps the plain painting item; the source destruct event only rewrites its index.
+DECO_SHARED_LOOT = {"kaleidoscope_bar:painting_waxed": "kaleidoscope:bar/painting"}
+
+
+def normalize_component_keys(components: dict) -> dict:
+    """Give bare SNBT component keys the explicit minecraft namespace."""
+    return {key if ":" in key else "minecraft:" + key: value for key, value in components.items()}
+
+
+def resolve_deco_loot_table(name: str | None, tables: dict) -> dict:
+    """Resolve a loot table id, matching a unique subdirectory table by its final segment."""
+    if not name:
+        return {}
+    if name in tables:
+        return tables[name]
+    namespace, path = name.split(":", 1)
+    matches = [key for key in tables if key.startswith(namespace + ":") and key.endswith("/" + path)]
+    return tables[matches[0]] if len(matches) == 1 else {}
+
+
 def loot_components(table: dict) -> dict:
     components = {}
     for pool in table.get("pools", []):
@@ -575,8 +595,9 @@ def deco(source: Source) -> tuple[dict, dict, dict, list]:
             raise ValueError(f"Invalid Deco index: {index}")
         try:
             definition = inherit_template(raw, templates)
-            components = loot_components(tables.get(definition.get("loot_table"), {}))
-            components.update(definition.get("item", {}).get("components", {}))
+            components = loot_components(resolve_deco_loot_table(
+                DECO_SHARED_LOOT.get(index, definition.get("loot_table")), tables))
+            components.update(normalize_component_keys(definition.get("item", {}).get("components", {})))
             model_id = components.get("minecraft:item_model")
             if model_id is None:
                 raise ValueError("No literal item model after resolving template and loot")
@@ -614,9 +635,20 @@ def deco(source: Source) -> tuple[dict, dict, dict, list]:
                     items[visual_id]['legacy_model'] = visual_legacy
                 variant['elements'][0]['item'] = visual_id
             dimensions = definition.get("interactsize", {})
-            if not isinstance(dimensions, dict):
-                raise ValueError("Multiple interaction boxes require adaptation")
-            variant["hitboxes"][0].update(height=float(dimensions.get("height", 0.75)), width=float(dimensions.get("width", 0.75)))
+            boxes = dimensions if isinstance(dimensions, list) else [dimensions]
+            base_hitbox = variant["hitboxes"][0]
+            hitboxes = []
+            for number, box in enumerate(boxes):
+                # Each source interaction box becomes one CE hitbox at its own offset.
+                hitbox = base_hitbox if number == 0 else {"type": "interaction"}
+                hitbox.update(height=float(box.get("height", 0.75)), width=float(box.get("width", 0.75)))
+                offset = box.get("offset")
+                if isinstance(offset, dict):
+                    hitbox["position"] = ",".join(str(float(offset.get(axis, 0))) for axis in ("x", "y", "z"))
+                else:
+                    hitbox.setdefault("position", "0,0,0")
+                hitboxes.append(hitbox)
+            variant["hitboxes"] = hitboxes
             if "modsize" in definition:
                 variant["elements"][0]["scale"] = ",".join(str(float(v)) for v in definition["modsize"])
             items[id_] = item_definition
