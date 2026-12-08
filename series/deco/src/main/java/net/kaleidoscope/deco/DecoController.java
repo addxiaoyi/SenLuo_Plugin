@@ -73,6 +73,20 @@ final class DecoController extends InteractiveFurniture {
         if (rule.eat() != null) eat(player, rule.eat());
     }
 
+    /** Hands taken basket items to the player on the player's region thread inside the CE read gate. */
+    private void give(Player player, List<String> ids) {
+        deco.onPlayer(player, () -> {
+            try (var guard = deco.tryEnterResources()) {
+                if (guard == null || !player.isOnline()) return;
+                for (String id : ids) {
+                    ItemStack stack = Items.create(id);
+                    if (!InventoryTrade.give(player.getInventory(), stack.clone()))
+                        player.getWorld().dropItemNaturally(player.getLocation(), stack);
+                }
+            }
+        });
+    }
+
     /** Runs meal sounds and effects on the player's own region thread while holding the CE read gate. */
     private void eat(Player player, DecoRule.Eat eat) {
         deco.onPlayer(player, () -> {
@@ -136,6 +150,7 @@ final class DecoController extends InteractiveFurniture {
             changed();
             if (remaining != null) inventory.setItemInMainHand(remaining);
             committed = true;
+            if (!rule.gives().isEmpty() && player.getGameMode() != GameMode.CREATIVE) give(player, rule.gives());
             return true;
         } finally {
             if (!committed && drop != null && drop.isValid()) drop.remove();

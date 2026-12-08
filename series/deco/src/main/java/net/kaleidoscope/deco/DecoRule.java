@@ -4,7 +4,7 @@ import net.kaleidoscope.series.ItemIds;
 import java.util.List;
 
 public record DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
-                       boolean pending, boolean consume, List<String> drops, Eat eat) {
+                       boolean pending, boolean consume, List<String> drops, Eat eat, List<String> gives) {
     public record Sound(String sound, String category, double volume, double chance) {}
     public record Effect(String effect, int seconds, int amplifier, boolean hideParticles, double chance) {}
     public record Advancement(String advancement, String criterion, List<String> requiresEffects) {}
@@ -21,12 +21,14 @@ public record DecoRule(List<String> inputs, boolean wand, int sneak, String targ
 
     public DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
                     boolean pending, boolean consume, List<String> drops) {
-        this(inputs, wand, sneak, target, sounds, pending, consume, drops, null);
+        this(inputs, wand, sneak, target, sounds, pending, consume, drops, null, List.of());
     }
 
     public DecoRule {
         inputs = List.copyOf(inputs); sounds = List.copyOf(sounds);
         drops = drops == null ? List.of() : List.copyOf(drops);
+        gives = gives == null ? List.of() : List.copyOf(gives);
+        gives.forEach(ItemIds::require);
         if (sneak < -1 || sneak > 1 || target == null) throw new IllegalArgumentException("Invalid Deco rule");
         if ((consume || !drops.isEmpty()) && (pending || target.isEmpty() || inputs.isEmpty()
                 || wand || consume && !drops.isEmpty())) {
@@ -39,7 +41,7 @@ public record DecoRule(List<String> inputs, boolean wand, int sneak, String targ
     }
 
     DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds, boolean pending) {
-        this(inputs, wand, sneak, target, sounds, pending, false, List.of(), null);
+        this(inputs, wand, sneak, target, sounds, pending, false, List.of(), null, List.of());
     }
 
     boolean matches(String held, boolean sneaking, java.util.function.Predicate<String> tag) {

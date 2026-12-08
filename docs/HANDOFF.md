@@ -4,6 +4,19 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 Deco 果篮与果盆移植
+
+Deco 导入报告的 pending 从 143 条降到 133 条，本批移出 10 条：果篮的苹果、紫颂果、发光浆果、甜浆果放入 4 条，五种水果取出 5 条，果盆 `fruit_basin/add_item` 1 条。`deco_interactions.py` 的转换规则如下：
+
+- 放入：转成"切换到下一状态＋扣 1 个物品（沿用 `consume`）＋放入音效"。
+- 取出：转成"切换到上一状态＋发放 1 个水果（新增 `gives` 字段）＋拾取音效"。
+
+`DecoRule` 增加 `gives` 字段。`DecoController` 在状态切换提交后，通过 `onPlayer` 在玩家所属 region 线程、`tryEnterResources()` 读门内发放物品；非创造模式才发放，背包装满时掉落在玩家脚下。
+
+`basket/add_egg` 数量达到 3 时会授予 `kaleidoscope:cookery_plus/basket` 成就，所以它继续留在 pending，跟下方的成就授予 OPEN 项一起等用户决定。
+
+剩余：交互、组件和谓词 61 条，overlay 72 条。
+
 ## 2026-12-08 Deco 食用效果组移植
 
 Deco 导入报告 pending 从 179 条降到 143 条，本批移出食用效果 36 条。`series/tools/deco_interactions.py` 新增 `meal_effects` 解析器，把 `kaleidoscope_meals:effect/eat/*` 函数里的音效（含坐标写法的音量）、药水效果、`random_chance` 概率和成就命令转成结构化 `eat` 数据，并写入 catalog.json。`DecoRule` 增加 `Eat`／`Sound`／`Effect`／`Advancement` 记录，旧的 8 参数构造器继续保留。家具状态变化仍走 `DecoController` 原有的 region 线程流程。音效和药水效果通过 `onPlayer` 在玩家所属 region 线程执行，全程持有 `tryEnterResources()` 读门。

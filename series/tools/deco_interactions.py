@@ -43,6 +43,15 @@ def function_sounds(files: dict[str, bytes], name: str) -> list[str]:
     return sounds
 
 
+BASKET = "kaleidoscope:cookery_plus/trans/basket/"
+# add_egg grants an advancement at count 3, so it stays pending with the other advancement items.
+BASKET_ADD = {BASKET + "add_" + name for name in ("apple", "chorus", "glow_berries", "sweet_berries")}
+BASKET_TAKE = {BASKET + "take_" + name: "minecraft:" + item for name, item in (
+    ("apple", "apple"), ("chorus", "chorus_fruit"), ("egg", "egg"),
+    ("glow_berries", "glow_berries"), ("sweet_berries", "sweet_berries"))}
+BASKET_ADD_SOUNDS = ["minecraft:item.bundle.insert", "minecraft:block.grass.step"]
+BASIN_ADD = "kaleidoscope:cookery_plus/trans/fruit_basin/add_item"
+BASIN_ADD_SOUNDS = ["minecraft:block.composter.fill_success"]
 MEAL_PREFIX = "kaleidoscope_meals:effect/eat/"
 MEAL_OPEN = {"pearl_meal", "slime_ball_meal"}
 CHANCE = r'execute if predicate \{"?condition"?:"random_chance",chance:([0-9.]+)\} run '
@@ -201,6 +210,12 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                     if function in ("kaleidoscope:bar/events/counter_stool/switch_to_short/trans",
                                     "kaleidoscope:bar/events/counter_stool/switch_to_tall/trans"):
                         rule["sounds"].append("minecraft:entity.copper_golem.step")
+                    elif function in BASKET_ADD or function == BASIN_ADD:
+                        rule["consume"] = True
+                        rule["sounds"].extend(BASIN_ADD_SOUNDS if function == BASIN_ADD else BASKET_ADD_SOUNDS)
+                    elif function in BASKET_TAKE:
+                        rule["gives"] = [BASKET_TAKE[function]]
+                        rule["sounds"].append("minecraft:entity.item.pickup")
                     elif function.startswith(MEAL_PREFIX):
                         if rule.get("eat"):
                             raise ValueError("Multiple meal effects in one interaction")
@@ -239,6 +254,7 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                 rule.pop("consume", None)
                 rule.pop("drops", None)
                 rule.pop("eat", None)
+                rule.pop("gives", None)
                 converted.append(rule)
             pending.append(f"Interaction action pending: {error}")
     return converted
