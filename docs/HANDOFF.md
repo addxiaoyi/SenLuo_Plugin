@@ -4,6 +4,20 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 酒馆资源读门接入
+
+系列 common 新增 `SeriesResourceGate`，基于 CraftEngine `resourceOperations()` 共享一份读取 lease，状态机与 Cookery `CeResourceReadGate` 一致（提交 9845b48）。`SeriesPlugin` 启用后发布首个代际，停用时先调用 `invalidate()`；`SeriesResourceReloadListener` 在 CE 重载时先关闭准入，再在全局调度器上等待 `isReloading()` 结束后重新发布，超过 30 秒记录 severe 日志。各模块通过 `tryEnterResources()` 取得 guard。
+
+酒馆接入三处，读写 CE 状态都在 guard 内完成，原有 region 归属检查保持原样：
+
+1. **龙头装瓶**：`TapController.tick` 计时结束后取得 guard，再进入 `extract`，权限检查、酒桶与瓶子控制器查询、装瓶和炼药锅写入都在其中执行；读门关闭时本次装瓶结束，玩家重新触发龙头即可。
+2. **瓶子取酒**：`BottleController.interact` 取得 guard 后进入 `serve`，领取成品与雪克杯倒酒都在其中执行；读门关闭时提示玩家稍后再试，物品保持原样。
+3. **饮用效果**：`Drinks.drink` 的延迟任务在确认事件有效后取得 guard，再施加效果。
+
+README 核对：第 71 行特调效果说明（同类时长相加后乘 1.2，等级与概率取最大值）与 `DrinkEffect.mix` 一致；第 68–69 行雪克杯时长分段与领取规则同样一致，本批保持原文。
+
+验证：`./gradlew -p series :common:compileJava :tavern:compileJava` 通过。Paper／Folia 实服重载期间的龙头、取酒与饮用流程验证 OPEN；饮用恰逢重载那一 tick 的效果处理方式待用户确定，同样 OPEN。
+
 ## 2026-12-08 抽奖机三段动画
 
 抽奖机投币后按保存的剩余 ticks 分三段播放动画，实现集中在新增的 `series/doll/src/main/java/net/kaleidoscope/doll/LotteryAnimation.java`（提交 cd008c1）：**60→46 投币**，代币边缩小边下沉进投币口，伴随蜡粒子；**45→11 转动**，机身绕 Y 轴旋转并轻微摇晃，每 5 tick 播放一次按钮声；**10→1 出奖**，对应档位的礼盒从出货口升起，伴随绿色粒子。ticks 到 0 时沿用现有掉落逻辑发奖，同时清除动画显示。
