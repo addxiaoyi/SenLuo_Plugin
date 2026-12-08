@@ -35,6 +35,14 @@ public final class LotteryController extends InteractiveFurniture {
     }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            draw(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void draw(Player player) {
         if (pending != null) {
             outputFailed = false;
             player.sendMessage("抽奖正在进行，奖品会从机器掉出。");
@@ -64,7 +72,12 @@ public final class LotteryController extends InteractiveFurniture {
         elements.accept(animation);
     }
 
-    @Override public void onLoad() { if (pending != null) animate(); }
+    @Override public void onLoad() {
+        if (pending == null) return;
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) animate();
+        }
+    }
     @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }
 
     /** Runs on the lottery region thread: display update plus the stage effects. */
@@ -90,6 +103,14 @@ public final class LotteryController extends InteractiveFurniture {
 
     private void tick() {
         if (!operational() || !furniture().isValid() || isInteracting() || delivering || pending == null || outputFailed) return;
+        // While resources reload, the saved state waits for the next tick.
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) advance();
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void advance() {
         if (ticks > 0) { ticks--; changed(); animate(); return; }
         delivering = true;
         org.bukkit.entity.Item drop = null;

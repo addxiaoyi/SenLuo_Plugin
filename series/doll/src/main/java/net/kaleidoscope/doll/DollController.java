@@ -37,8 +37,11 @@ public final class DollController extends InteractiveFurniture {
 
     @Override public void gatherElements(java.util.function.Consumer<FurnitureElement> elements) { elements.accept(display); }
     @Override public void onLoad() {
-        updateSourceItem();
-        display.rebuild();
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) return;
+            updateSourceItem();
+            display.rebuild();
+        }
     }
     @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }
 
@@ -82,9 +85,12 @@ public final class DollController extends InteractiveFurniture {
     }
 
     private void refreshPose(Player player) {
-        updateSourceItem();
-        changed();
-        display.rebuild();
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            updateSourceItem();
+            changed();
+            display.rebuild();
+        }
         editPose(player);
     }
 

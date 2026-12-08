@@ -55,10 +55,13 @@ public final class GiftBoxes implements Listener {
         }
         ItemStack payment = held.asOne();
         plugin.attempt(event.getPlayer(), () -> {
-            if (InventoryTrade.exchange(inventory, payment::isSimilar, 1, List.of(Items.create(doll)),
-                    () -> plugin.isEnabled() && sameHeld(inventory, slot, original))) {
-                plugin.collected(event.getPlayer(), doll);
-            } else event.getPlayer().sendMessage("礼盒未能打开，请检查手持物和背包空间后重试。");
+            try (var guard = plugin.tryEnterResources()) {
+                if (guard == null) { event.getPlayer().sendMessage("资源正在重载，请稍后再试。"); return; }
+                if (InventoryTrade.exchange(inventory, payment::isSimilar, 1, List.of(Items.create(doll)),
+                        () -> plugin.isEnabled() && sameHeld(inventory, slot, original))) {
+                    plugin.collected(event.getPlayer(), doll);
+                } else event.getPlayer().sendMessage("礼盒未能打开，请检查手持物和背包空间后重试。");
+            }
         });
     }
 

@@ -48,12 +48,20 @@ public final class DollPlugin extends SeriesPlugin implements Listener {
             if (!(sender instanceof Player player)) { sender.sendMessage("请在游戏内使用。"); return true; }
             if (args.length == 1 && args[0].equalsIgnoreCase("kit") && player.hasPermission("kaleidoscopedoll.admin")) {
                 attempt(player, () -> {
+                    try (var guard = tryEnterResources()) {
+                    if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
                     var rewards = List.of(Items.create("kaleidoscope_doll:doll_machine"),
                             Items.create("kaleidoscope_doll:computer"), Items.create("kaleidoscope_doll:tweaks_tool"));
                     if (!InventoryTrade.exchange(player.getInventory(), s -> false, 0, rewards)) player.sendMessage("背包空间不足。");
+                    }
                 });
             } else {
-                attempt(player, () -> openCollection(player, 0));
+                attempt(player, () -> {
+                    try (var guard = tryEnterResources()) {
+                        if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+                        openCollection(player, 0);
+                    }
+                });
             }
             return true;
         });
@@ -102,17 +110,28 @@ public final class DollPlugin extends SeriesPlugin implements Listener {
 
     public void openComputer(Player player, int page, Predicate<Player> accessible) {
         if (!accessible.test(player)) return;
+        try (var guard = tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            buildComputer(player, page, accessible);
+        }
+    }
+
+    // Runs with an admitted resource guard; button callbacks enter their own guard.
+    private void buildComputer(Player player, int page, Predicate<Player> accessible) {
         List<String> ids = catalog.players();
         Menu menu = new Menu(player, this, "玩偶电脑 · 每只 1 块羊毛", 6);
         for (int i = 0; i < 45 && page * 45 + i < ids.size(); i++) {
             String id = ids.get(page * 45 + i);
             menu.button(i, Items.create(id), visitor -> {
                 if (!accessible.test(visitor)) { visitor.closeInventory(); return; }
-                var reward = Items.create(id);
-                boolean exchanged = InventoryTrade.exchange(visitor.getInventory(), s ->
-                        Items.id(s).startsWith("minecraft:") && org.bukkit.Tag.WOOL.isTagged(s.getType()), 1, List.of(reward));
-                if (exchanged) collected(visitor, id);
-                else visitor.sendMessage("需要 1 块羊毛和足够的背包空间。");
+                try (var guard = tryEnterResources()) {
+                    if (guard == null) { visitor.sendMessage("资源正在重载，请稍后再试。"); return; }
+                    var reward = Items.create(id);
+                    boolean exchanged = InventoryTrade.exchange(visitor.getInventory(), s ->
+                            Items.id(s).startsWith("minecraft:") && org.bukkit.Tag.WOOL.isTagged(s.getType()), 1, List.of(reward));
+                    if (exchanged) collected(visitor, id);
+                    else visitor.sendMessage("需要 1 块羊毛和足够的背包空间。");
+                }
             });
         }
         pages(menu, player, page, ids.size(), p -> openComputer(player, p, accessible));

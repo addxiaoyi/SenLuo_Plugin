@@ -89,12 +89,15 @@ final class MovingDolls implements Listener {
         Location at = player.getEyeLocation().subtract(0, 0.1, 0);
         if (!plugin.allows(player, Flag.PLACE, at) || !plugin.mayUse(player, at)) return;
         plugin.attempt(player, () -> {
-            ArmorStand stand = spawn(at, charge.original.asQuantity(1), player.getUniqueId(), false);
-            if (!stand.isValid() || !sameHand(player, charge.slot, charge.original)) { stand.remove(); return; }
-            if (player.getGameMode() != GameMode.CREATIVE) player.getInventory().setItemInMainHand(charge.original.asQuantity(charge.original.getAmount() - 1));
-            stand.setVelocity(at.getDirection().multiply(power));
-            watch(stand);
-            player.playSound(at, Sound.ENTITY_SNOWBALL_THROW, 0.5f, 0.5f);
+            try (var guard = plugin.tryEnterResources()) {
+                if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+                ArmorStand stand = spawn(at, charge.original.asQuantity(1), player.getUniqueId(), false);
+                if (!stand.isValid() || !sameHand(player, charge.slot, charge.original)) { stand.remove(); return; }
+                if (player.getGameMode() != GameMode.CREATIVE) player.getInventory().setItemInMainHand(charge.original.asQuantity(charge.original.getAmount() - 1));
+                stand.setVelocity(at.getDirection().multiply(power));
+                watch(stand);
+                player.playSound(at, Sound.ENTITY_SNOWBALL_THROW, 0.5f, 0.5f);
+            }
         });
     }
 
@@ -130,12 +133,15 @@ final class MovingDolls implements Listener {
         if (layers >= 5) { player.sendMessage("玩偶最多叠放五层。"); return; }
         ItemStack before = held.clone();
         plugin.attempt(player, () -> {
-            ArmorStand stand = spawn(target.getLocation(), before.asQuantity(1), player.getUniqueId(), false);
-            if (!stand.isValid() || !target.addPassenger(stand) || !before.equals(player.getInventory().getItemInMainHand())) {
-                stand.remove(); return;
+            try (var guard = plugin.tryEnterResources()) {
+                if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+                ArmorStand stand = spawn(target.getLocation(), before.asQuantity(1), player.getUniqueId(), false);
+                if (!stand.isValid() || !target.addPassenger(stand) || !before.equals(player.getInventory().getItemInMainHand())) {
+                    stand.remove(); return;
+                }
+                if (player.getGameMode() != GameMode.CREATIVE) player.getInventory().setItemInMainHand(before.asQuantity(before.getAmount() - 1));
+                watch(stand);
             }
-            if (player.getGameMode() != GameMode.CREATIVE) player.getInventory().setItemInMainHand(before.asQuantity(before.getAmount() - 1));
-            watch(stand);
         });
     }
 
@@ -166,6 +172,8 @@ final class MovingDolls implements Listener {
                 if (!plugin.mayUse(player, stand.getLocation()) || !plugin.allows(player, Flag.DAMAGE_ENTITY, stand)
                         || !plugin.allows(player, Flag.BREAK, stand.getLocation())) return;
                 plugin.attempt(player, () -> {
+                  try (var guard = plugin.tryEnterResources()) {
+                    if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
                     if (!stand.isValid() || !Bukkit.isOwnedByCurrentRegion(stand)) return;
                     ItemStack item = stand.getEquipment().getHelmet();
                     if (!doll(item)) throw new IllegalStateException("Moving doll lost its item: " + stand.getUniqueId());
@@ -179,6 +187,7 @@ final class MovingDolls implements Listener {
                     // Entity removal publishes callbacks; do it after the inventory write while the recovery gate remains held.
                     stand.remove();
                     plugin.collected(player, Items.id(item));
+                  }
                 });
             } finally {
                 reclaiming.remove(stand.getUniqueId());
@@ -210,7 +219,8 @@ final class MovingDolls implements Listener {
         if (ThreadLocalRandom.current().nextDouble() >= phantomChance) return;
         phantom.getScheduler().runDelayed(plugin, task -> {
             if (!phantom.isValid() || phantom.isDead()) return;
-            try {
+            try (var guard = plugin.tryEnterResources()) {
+                if (guard == null) return;
                 String id = plugin.catalog().dolls().get(ThreadLocalRandom.current().nextInt(plugin.catalog().dolls().size()));
                 ArmorStand stand = spawn(phantom.getLocation(), Items.create(id), null, true);
                 if (!stand.isValid() || !phantom.addPassenger(stand)) { stand.remove(); return; }
