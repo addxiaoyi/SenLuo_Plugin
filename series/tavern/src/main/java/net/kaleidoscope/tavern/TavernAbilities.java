@@ -99,7 +99,9 @@ final class TavernAbilities implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void target(EntityTargetLivingEntityEvent event) {
-        if (event.getTarget() instanceof Player player && effects.active(player, "grass_stealth") && inGrass(player)) event.setCancelled(true);
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null && event.getTarget() instanceof Player player && effects.active(player, "grass_stealth") && inGrass(player)) event.setCancelled(true);
+        }
     }
 
     private void reveal(Player player, int amplifier) {
@@ -165,6 +167,14 @@ final class TavernAbilities implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void disarm(EntityDamageByEntityEvent event) {
+        // While resources reload, this hit skips the disarm roll.
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) tryDisarm(event);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void tryDisarm(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player) || !effects.active(player, "tomb_raider")
                 || !(event.getEntity() instanceof Mob target) || event.getFinalDamage() <= 0
                 || !Bukkit.isOwnedByCurrentRegion(target) || !disarmable(target.getType())

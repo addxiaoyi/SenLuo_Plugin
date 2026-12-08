@@ -108,6 +108,14 @@ public final class TavernEffects implements Listener {
     }
 
     private void pulse(Player player, Session session) {
+        // While resources reload, the effect timers wait for the next tick.
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) advance(player, session);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void advance(Player player, Session session) {
         for (Timer timer : session.timers.values().toArray(Timer[]::new)) {
             abilities.pulse(player, timer.id, timer.remaining, timer.amplifier);
             boolean exhausted = timer.id.equals("ardent_heat") && player.getFoodLevel() == 0 && player.getSaturation() <= 0.01f;
