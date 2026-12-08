@@ -100,7 +100,10 @@ public final class Drinks implements Listener {
         if (!plugin.catalog().effects().containsKey(id) && !id.equals("kaleidoscope_tavern:signature_cocktail")) return;
         List<DrinkEffect> effects = effects(event.getItem());
         plugin.later(event.getPlayer(), () -> {
-            if (!event.isCancelled()) effects.forEach(effect -> apply(event.getPlayer(), effect));
+            if (event.isCancelled()) return;
+            try (var guard = plugin.tryEnterResources()) {
+                if (guard != null) effects.forEach(effect -> apply(event.getPlayer(), effect));
+            }
         });
     }
 

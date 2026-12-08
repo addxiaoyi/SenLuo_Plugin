@@ -38,6 +38,14 @@ final class BottleController extends InteractiveFurniture {
     }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            serve(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void serve(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         if (filled != null) {
             if (!Items.id(held).equals(carrier())) { player.sendMessage("手持同类空瓶或空杯换取成品；满瓶已保存。"); return; }

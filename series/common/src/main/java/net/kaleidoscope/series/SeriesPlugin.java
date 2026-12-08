@@ -12,6 +12,7 @@ import java.util.logging.Level;
 public abstract class SeriesPlugin extends JavaPlugin {
     private AntiGriefLib protection;
     private SeriesScheduler scheduler;
+    private volatile SeriesResourceGate resourceGate;
 
     @Override public final void onLoad() {
         var engine = net.momirealms.craftengine.core.plugin.CraftEngine.instance();
@@ -26,8 +27,16 @@ public abstract class SeriesPlugin extends JavaPlugin {
         protection = AntiGriefLib.builder(this).ignoreOP(true).build();
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
         getServer().getPluginManager().registerEvents(new StoredFurnitureListener(), this);
-        getServer().getPluginManager().registerEvents(new SeriesResourceReloadListener(), this);
+        resourceGate = new SeriesResourceGate(this);
+        getServer().getPluginManager().registerEvents(new SeriesResourceReloadListener(resourceGate), this);
         start();
+        resourceGate.schedulePublish();
+    }
+
+    /** Admitted guard for CE reads and writes; null while CE resources are in transition. */
+    public final SeriesResourceGate.Guard tryEnterResources() {
+        SeriesResourceGate gate = resourceGate;
+        return gate == null || !isEnabled() ? null : gate.tryEnter();
     }
 
     protected abstract void start();
@@ -35,6 +44,8 @@ public abstract class SeriesPlugin extends JavaPlugin {
     protected void stop() {}
 
     @Override public final void onDisable() {
+        SeriesResourceGate gate = resourceGate;
+        if (gate != null) gate.invalidate();
         stop();
         for (Player player : getServer().getOnlinePlayers()) {
             Runnable close = () -> {

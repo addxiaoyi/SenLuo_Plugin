@@ -97,6 +97,13 @@ final class TapController extends InteractiveFurniture {
             return;
         }
         sound(false);
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) extract(player);
+        }
+    }
+
+    // Runs with an admitted resource guard; CE state is read and written inside it.
+    private void extract(Player player) {
         if (!permitted(player)) return;
         BarrelController barrel = tavern.barrels.at(source());
         BottleController bottle = tavern.bottles.at(location().subtract(0, 1, 0));
