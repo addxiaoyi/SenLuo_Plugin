@@ -12,9 +12,13 @@ final class TapRedstone implements Listener {
     @EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
     public void signal(BlockRedstoneEvent event) {
         if (event.getOldCurrent() != 0 || event.getNewCurrent() <= 0) return;
-        for (int[] offset : NEIGHBORS) {
-            TapController tap = tavern.taps.at(event.getBlock().getLocation().add(offset[0], offset[1], offset[2]));
-            if (tap != null) tap.redstone();
+        // While resources reload, this signal is skipped.
+        try (var guard = tavern.tryEnterResources()) {
+            if (guard == null) return;
+            for (int[] offset : NEIGHBORS) {
+                TapController tap = tavern.taps.at(event.getBlock().getLocation().add(offset[0], offset[1], offset[2]));
+                if (tap != null) tap.redstone();
+            }
         }
     }
 }

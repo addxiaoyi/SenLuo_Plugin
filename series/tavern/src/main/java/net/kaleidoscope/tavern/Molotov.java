@@ -76,6 +76,8 @@ final class Molotov implements Listener, AutoCloseable {
         ItemStack held = player.getInventory().getItem(hand);
         if (!MolotovPhysics.ITEM.equals(Items.id(held))) return;
         event.setUseItemInHand(Event.Result.DENY);
+        try (var guard = plugin.tryEnterResources()) {
+        if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
         if (!available(player) || !plugin.mayUse(player, player.getLocation()) || uses.containsKey(player.getUniqueId())
                 || committing.contains(player.getUniqueId()) || event.getItem() == null || !held.equals(event.getItem())) return;
         var consumable = held.getData(DataComponentTypes.CONSUMABLE);
@@ -96,13 +98,15 @@ final class Molotov implements Listener, AutoCloseable {
             }
         }, () -> uses.remove(player.getUniqueId(), use), 1, 1);
         if (task == null) cancel(player);
+        }
     }
 
     @EventHandler public void release(PlayerStopUsingItemEvent event) {
         Player player = event.getPlayer();
         Use use = uses.remove(player.getUniqueId());
         if (use == null || !committing.add(player.getUniqueId())) return;
-        try {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
             boolean intact = use.original.isSimilar(event.getItem()) && sameHand(use, use.original);
             if (!intact || !MolotovPhysics.charged(event.getTicksHeldFor()) || !available(player)
                     || !plugin.mayUse(player, player.getLocation())) return;

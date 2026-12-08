@@ -56,7 +56,10 @@ final class HandheldShaker implements Listener {
         event.setUseItemInHand(Event.Result.DENY);
         event.setUseInteractedBlock(Event.Result.DENY);
         if (!plugin.mayUse(player, player.getLocation())) return;
-        plugin.attempt(player, () -> begin(player));
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            plugin.attempt(player, () -> begin(player));
+        }
     }
 
     private void begin(Player player) {
@@ -85,6 +88,18 @@ final class HandheldShaker implements Listener {
     }
 
     private void finish(Player player, Use use, int ticks) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) {
+                // Ingredients stay in the shaker while resources reload.
+                if (uses.remove(player.getUniqueId(), use)) player.sendMessage("资源正在重载，请稍后再试。");
+                return;
+            }
+            mix(player, use, ticks);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void mix(Player player, Use use, int ticks) {
         if (!uses.remove(player.getUniqueId(), use)) return;
         ItemStack held = player.getInventory().getItem(use.slot);
         if (held == null || !held.equals(use.item)) return;
