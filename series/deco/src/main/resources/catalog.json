@@ -12224,9 +12224,14 @@
           "inputs": [],
           "wand": false,
           "sneak": 1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bread/machine_open_empty",
+          "sounds": [
+            "minecraft:entity.item_frame.remove_item"
+          ],
+          "pending": false,
+          "gives": [
+            "minecraft:bread"
+          ]
         },
         {
           "inputs": [],
@@ -12251,9 +12256,12 @@
           ],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bread/machine_open_bread",
+          "sounds": [
+            "minecraft:entity.item_frame.add_item"
+          ],
+          "pending": false,
+          "consume": true
         },
         {
           "inputs": [],

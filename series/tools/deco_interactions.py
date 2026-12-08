@@ -52,6 +52,8 @@ BASKET_TAKE = {BASKET + "take_" + name: "minecraft:" + item for name, item in (
 BASKET_ADD_SOUNDS = ["minecraft:item.bundle.insert", "minecraft:block.grass.step"]
 BASIN_ADD = "kaleidoscope:cookery_plus/trans/fruit_basin/add_item"
 BASIN_ADD_SOUNDS = ["minecraft:block.composter.fill_success"]
+BREAD_PUT = "kaleidoscope:bread/trans/put_bread"
+BREAD_TAKE = "kaleidoscope:bread/trans/take_bread"
 MEAL_PREFIX = "kaleidoscope_meals:effect/eat/"
 MEAL_OPEN = {"pearl_meal", "slime_ball_meal"}
 CHANCE = r'execute if predicate \{"?condition"?:"random_chance",chance:([0-9.]+)\} run '
@@ -213,6 +215,12 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                     elif function in BASKET_ADD or function == BASIN_ADD:
                         rule["consume"] = True
                         rule["sounds"].extend(BASIN_ADD_SOUNDS if function == BASIN_ADD else BASKET_ADD_SOUNDS)
+                    elif function == BREAD_PUT:
+                        rule["consume"] = True
+                        rule["sounds"].append("minecraft:entity.item_frame.add_item")
+                    elif function == BREAD_TAKE:
+                        rule["gives"] = ["minecraft:bread"]
+                        rule["sounds"].append("minecraft:entity.item_frame.remove_item")
                     elif function in BASKET_TAKE:
                         rule["gives"] = [BASKET_TAKE[function]]
                         rule["sounds"].append("minecraft:entity.item.pickup")

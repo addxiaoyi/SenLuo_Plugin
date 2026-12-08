@@ -4,6 +4,20 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 Deco 面包机放入与取出
+
+Deco 导入报告的 pending 从 133 条降到 131 条，本批移出面包机 2 条。`bread/trans/put_bread` 转成"切换状态＋扣 1 个面包（`consume`）＋`entity.item_frame.add_item`"。`bread/trans/take_bread` 由 Shift 右键触发，转成"切换状态＋发放 1 个面包（`gives`）＋`entity.item_frame.remove_item`"。Java 端直接复用已有的 `consume` 和 `gives` 流程，本批没有改动 Java 文件。
+
+以下条目留到后续批次：
+
+- `rubbish_bin/reclaim`、`scarecrow`：会授予成就，归入成就授予 OPEN 项。
+- `teapot/boil`／`calm`、`tap/open`／`close`、`bread/start`：会添加 tick 标签，需要持续运行的逻辑。
+- `bread/take_slice`：使用自定义战利品表 `kaleidoscope:bread/bread_slice`。
+- `rubbish_bin/dispose`：需要保存物品栈列表。
+- `leave_me_alone_box/open`：依赖 `sh:` 动画库。
+
+剩余：交互、组件和谓词 59 条，overlay 72 条。
+
 ## 2026-12-08 Deco 果篮与果盆移植
 
 Deco 导入报告的 pending 从 143 条降到 133 条，本批移出 10 条：果篮的苹果、紫颂果、发光浆果、甜浆果放入 4 条，五种水果取出 5 条，果盆 `fruit_basin/add_item` 1 条。`deco_interactions.py` 的转换规则如下：

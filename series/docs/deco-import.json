@@ -122,8 +122,6 @@
     "Interaction action pending: Function has additional behavior: kaleidoscope:bar/trans/tap/open",
     "Interaction action pending: Function has additional behavior: kaleidoscope:bar/trans/tap/close",
     "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/start",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/take_bread",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/put_bread",
     "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/take_slice",
     "Interaction action pending: Function has additional behavior: kaleidoscope:lab/trans/leave_me_alone_box/open",
     "Interaction predicate pending: kaleidoscope:ctrl",
