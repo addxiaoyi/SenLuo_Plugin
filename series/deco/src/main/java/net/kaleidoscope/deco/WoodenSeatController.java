@@ -73,7 +73,10 @@ final class WoodenSeatController extends FurnitureController {
             String next = WoodenSeats.carpetColor(id);
             if (next != null || id.equals("minecraft:shears")) {
                 String desired = next == null ? WoodenSeats.EMPTY : next;
-                plugin.attempt(player, () -> changeCarpet(player, desired, next != null));
+                try (var guard = plugin.tryEnterResources()) {
+                    if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return InteractionResult.FAIL; }
+                    plugin.attempt(player, () -> changeCarpet(player, desired, next != null));
+                }
                 return InteractionResult.SUCCESS_AND_CANCEL;
             }
             // Explicit native seat dispatch also honors the source fallback while sneaking.

@@ -42,6 +42,14 @@ public final class FishRackController extends InteractiveFurniture {
     }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand().clone();
         boolean creative = player.getGameMode() == GameMode.CREATIVE;
         if (held.isEmpty()) {
