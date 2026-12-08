@@ -4,6 +4,12 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 酒馆饮用恰逢重载（方案 1）
+
+用户确定采用方案 1。`Drinks.validateDrink` 在识别为酒馆饮品后调用 `tryEnterResources()`；读门关闭时取消 `PlayerItemConsumeEvent`，饮品留在玩家手中，并发送与 `BottleController` 一致的提示“资源正在重载，请稍后再试。”。读门开启时沿用原有的效果读取与 `Drinks.drink` 施加流程。
+
+验证：`./gradlew -p series :common:compileJava :tavern:compileJava` 通过。Paper／Folia 实服重载期间的饮用流程验证仍为 OPEN，其余 OPEN 项保持原样。
+
 ## 2026-12-08 Deco 持续运行组（茶壶、龙头、面包机计时）
 
 Deco 导入报告的 pending 从 131 条降到 126 条，本批移出 5 条：`bar/trans/tap/open`、`tap/close`、`cookery_plus/trans/teapot/boil`、`teapot/calm`、`bread/trans/start`。
@@ -65,7 +71,7 @@ Deco 导入报告 pending 从 179 条降到 143 条，本批移出食用效果 3
 
 README 核对：第 71 行特调效果说明（同类时长相加后乘 1.2，等级与概率取最大值）与 `DrinkEffect.mix` 一致；第 68–69 行雪克杯时长分段与领取规则同样一致，本批保持原文。
 
-验证：`./gradlew -p series :common:compileJava :tavern:compileJava` 通过。Paper／Folia 实服重载期间的龙头、取酒与饮用流程验证 OPEN；饮用恰逢重载那一 tick 的效果处理方式待用户确定，同样 OPEN。
+验证：`./gradlew -p series :common:compileJava :tavern:compileJava` 通过。Paper／Folia 实服重载期间的龙头、取酒与饮用流程验证 OPEN；饮用恰逢重载那一 tick 的处理已采用方案 1（见顶部“酒馆饮用恰逢重载”一节）。
 
 ## 2026-12-08 抽奖机三段动画
 

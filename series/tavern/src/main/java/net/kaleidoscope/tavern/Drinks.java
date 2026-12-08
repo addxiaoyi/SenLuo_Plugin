@@ -86,6 +86,14 @@ public final class Drinks implements Listener {
     public void validateDrink(PlayerItemConsumeEvent event) {
         String id = Items.id(event.getItem());
         if (!plugin.catalog().effects().containsKey(id) && !id.equals("kaleidoscope_tavern:signature_cocktail")) return;
+        // 资源重载期间取消饮用，饮品留在玩家手中，提示与 BottleController 保持一致
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) {
+                event.setCancelled(true);
+                event.getPlayer().sendMessage("资源正在重载，请稍后再试。");
+                return;
+            }
+        }
         try { effects(event.getItem()); }
         catch (RuntimeException exception) {
             event.setCancelled(true);
