@@ -29,7 +29,10 @@ public final class MenuListener implements Listener {
         plugin.later(player, () -> {
             try {
                 if (player.getOpenInventory().getTopInventory().getHolder() != menu) return;
-                plugin.attempt(player, () -> menu.click(player, slot));
+                try (var guard = plugin.tryEnterResources()) {
+                    if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+                    plugin.attempt(player, () -> menu.click(player, slot));
+                }
             } finally {
                 queued.remove(player.getUniqueId());
             }
