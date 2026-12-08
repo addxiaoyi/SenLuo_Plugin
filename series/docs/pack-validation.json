@@ -2,7 +2,7 @@
   "items": 2309,
   "furniture": 1601,
   "recipes": 141,
-  "reachable_custom_models": 2747,
+  "reachable_custom_models": 2762,
   "errors": [],
   "asset_warnings": [
     "kdeco_kaleidoscope_cookery:meals/gui/dark: missing kdeco_kaleidoscope_cookery/textures/block/bowl.png"

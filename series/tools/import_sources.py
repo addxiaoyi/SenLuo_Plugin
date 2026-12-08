@@ -519,6 +519,10 @@ def inherit_template(definition: dict, templates: dict, trail: tuple[str, ...] =
 
 # The waxed painting keeps the plain painting item; the source destruct event only rewrites its index.
 DECO_SHARED_LOOT = {"kaleidoscope_bar:painting_waxed": "kaleidoscope:bar/painting"}
+# Basket states carry their fruit and count in the index name; the datapack writes them at runtime
+# through trans/basket/display as custom_model_data strings[0] and floats[0].
+BASKET_STATE = re.compile(r"basket_(apple|chorus|egg|glow_berries|sweet_berries)_([123])")
+BASKET_FRUIT = {"chorus": "chorus_fruit"}
 
 
 def normalize_component_keys(components: dict) -> dict:
@@ -616,6 +620,9 @@ def deco(source: Source) -> tuple[dict, dict, dict, list]:
             flags = [bool(value) for value in flags]
             if index in ("kaleidoscope_bar:counter_stool_short", "kaleidoscope_bar:counter_stool_tall"):
                 flags = [index.endswith("short")]
+            basket = BASKET_STATE.fullmatch(index)
+            if basket:
+                cmd = {"strings": [BASKET_FRUIT.get(basket[1], basket[1])], "floats": [float(basket[2])]}
             model = model_tree(selected_model(selector, cmd.get("strings", []), flags, cmd.get("floats", [])), namespaces)
             item_definition = {"material": "paper", "data": {"item_name": index}, "model": model}
             legacy = inventory_legacy_model(model) or legacy_composite(model, assets)

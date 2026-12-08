@@ -4,6 +4,17 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 Deco 果篮状态模型
+
+`import_sources.py` 新增 `BASKET_STATE` 与 `BASKET_FRUIT`。index 匹配 `basket_(apple|chorus|egg|glow_berries|sweet_berries)_([123])` 时，导入工具把 custom_model_data 设为 `strings=[水果]`、`floats=[数量]`（chorus 写作 `chorus_fruit`），并交给 `selected_model` 选模型。
+
+生成的 `kdeco_kaleidoscope_cookery_plus/items/basket.json`：按 custom_model_data 的 strings[0] 选水果，floats[0] 选数量，兜底为 `basket/empty`。
+
+- apple：1／2／3 对应 `basket/apple/1`、`3`、`5`。
+- chorus_fruit、egg、glow_berries、sweet_berries：1／2／3 对应 `2`、`4`、`6`。
+
+pack-validation 的 reachable_custom_models 从 2747 增至 2762。验证：`import_sources.py --check` 与 `./gradlew -p series :deco:compileJava` 通过。果篮外观需要进服确认，为 OPEN。原有 OPEN 项保持原样。
+
 ## 2026-12-08 酒馆饮用恰逢重载（方案 1）
 
 用户确定采用方案 1。`Drinks.validateDrink` 在识别为酒馆饮品后调用 `tryEnterResources()`；读门关闭时取消 `PlayerItemConsumeEvent`，饮品留在玩家手中，并发送与 `BottleController` 一致的提示“资源正在重载，请稍后再试。”。读门开启时沿用原有的效果读取与 `Drinks.drink` 施加流程。
