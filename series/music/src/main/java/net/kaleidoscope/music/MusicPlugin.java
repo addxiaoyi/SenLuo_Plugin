@@ -48,6 +48,8 @@ public final class MusicPlugin extends SeriesPlugin implements Listener {
             if (!(sender instanceof Player player)) { sender.sendMessage("请在游戏内使用。"); return true; }
             if (!player.hasPermission("kaleidoscopemusic.play")) { player.sendMessage("没有演奏权限。"); return true; }
             attempt(player, () -> {
+              try (var guard = tryEnterResources()) {
+                if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
                 if (args.length == 1 && args[0].equalsIgnoreCase("stop")) { stopSong(player.getUniqueId()); return; }
                 if (args.length == 1 && args[0].equalsIgnoreCase("kit") && player.hasPermission("kaleidoscopemusic.admin")) {
                     if (!InventoryTrade.give(player.getInventory(), Items.create(INSTRUMENT))) player.sendMessage("背包空间不足。");
@@ -56,6 +58,7 @@ public final class MusicPlugin extends SeriesPlugin implements Listener {
                 if (!holding(player)) { player.sendMessage("请先手持森罗乐器。"); return; }
                 if (args.length == 2 && args[0].equalsIgnoreCase("play")) { loadSong(player, args[1]); return; }
                 keyboard(player);
+              }
             });
             return true;
         });
@@ -69,7 +72,10 @@ public final class MusicPlugin extends SeriesPlugin implements Listener {
                 || event.useItemInHand() == Event.Result.DENY || !holding(player)
                 || !player.hasPermission("kaleidoscopemusic.play")) return;
         event.setUseItemInHand(Event.Result.DENY);
-        attempt(player, () -> keyboard(player));
+        try (var guard = tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            attempt(player, () -> keyboard(player));
+        }
     }
 
     private void keyboard(Player player) {
