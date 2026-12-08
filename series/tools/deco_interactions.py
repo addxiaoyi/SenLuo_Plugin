@@ -52,6 +52,29 @@ BASKET_TAKE = {BASKET + "take_" + name: "minecraft:" + item for name, item in (
 BASKET_ADD_SOUNDS = ["minecraft:item.bundle.insert", "minecraft:block.grass.step"]
 BASIN_ADD = "kaleidoscope:cookery_plus/trans/fruit_basin/add_item"
 BASIN_ADD_SOUNDS = ["minecraft:block.composter.fill_success"]
+SPIN = "minecraft:entity.copper_golem.spin"
+BREAD_STEP = ["minecraft:block.piston.extend", "minecraft:item.axe.wax_off",
+              "minecraft:block.copper_golem_statue.step", "minecraft:block.copper_golem_statue.step"]
+# Source tick functions: tap/tick, teapot/tick, bread/process/machine_timer and finish.
+TICK_FUNCTIONS = {
+    "kaleidoscope:bar/trans/tap/open": ([SPIN, SPIN, SPIN], {
+        "particle": "dripping_water", "chance": 0.03, "offset": [0.0, 0.2, 0.0], "spread": 0.05, "count": 1,
+        "cycle": 0, "duration": 0, "cues": [], "finish": ""}),
+    "kaleidoscope:bar/trans/tap/close": ([SPIN, SPIN, SPIN], None),
+    "kaleidoscope:cookery_plus/trans/teapot/boil": (["minecraft:block.fire.extinguish", "minecraft:block.decorated_pot.hit"], {
+        "particle": "poof", "chance": 0.03, "offset": [-0.6, 0.8, 0.0], "spread": 0.05, "count": 2,
+        "cycle": 5, "duration": 0, "cues": [], "finish": ""}),
+    "kaleidoscope:cookery_plus/trans/teapot/calm": (["minecraft:block.decorated_pot.hit"], None),
+    "kaleidoscope:bread/trans/start": (["minecraft:ui.button.click"], {
+        "particle": "", "chance": 0.0, "offset": [0.0, 0.0, 0.0], "spread": 0.0, "count": 0,
+        "cycle": 0, "duration": 155,
+        "cues": [{"tick": 1, "sounds": ["minecraft:block.beacon.ambient", "minecraft:entity.arrow.hit_player"]},
+                 {"tick": 20, "sounds": ["minecraft:block.piston.extend"]},
+                 *({"tick": t, "sounds": BREAD_STEP} for t in range(34, 105, 10)),
+                 {"tick": 135, "sounds": ["minecraft:block.piston.contract"]},
+                 {"tick": 155, "sounds": ["minecraft:entity.arrow.hit_player"]}],
+        "finish": "kaleidoscope_deco:kaleidoscope_bread/machine_finish"}),
+}
 BREAD_PUT = "kaleidoscope:bread/trans/put_bread"
 BREAD_TAKE = "kaleidoscope:bread/trans/take_bread"
 MEAL_PREFIX = "kaleidoscope_meals:effect/eat/"
@@ -215,6 +238,11 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                     elif function in BASKET_ADD or function == BASIN_ADD:
                         rule["consume"] = True
                         rule["sounds"].extend(BASIN_ADD_SOUNDS if function == BASIN_ADD else BASKET_ADD_SOUNDS)
+                    elif function in TICK_FUNCTIONS:
+                        sounds, tick = TICK_FUNCTIONS[function]
+                        rule["sounds"].extend(sounds)
+                        if tick:
+                            rule["tick"] = copy.deepcopy(tick)
                     elif function == BREAD_PUT:
                         rule["consume"] = True
                         rule["sounds"].append("minecraft:entity.item_frame.add_item")
@@ -263,6 +291,7 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                 rule.pop("drops", None)
                 rule.pop("eat", None)
                 rule.pop("gives", None)
+                rule.pop("tick", None)
                 converted.append(rule)
             pending.append(f"Interaction action pending: {error}")
     return converted

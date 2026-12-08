@@ -4,6 +4,16 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 Deco 持续运行组（茶壶、龙头、面包机计时）
+
+Deco 导入报告的 pending 从 131 条降到 126 条，本批移出 5 条：`bar/trans/tap/open`、`tap/close`、`cookery_plus/trans/teapot/boil`、`teapot/calm`、`bread/trans/start`。
+
+- 导入工具：`TICK_FUNCTIONS` 把开启类函数转成“音效＋`tick` 数据”，关闭类函数只转成音效。`tick` 数据来自源 `tap/tick`、`teapot/tick`、`bread/process/machine_timer` 和 `finish`，内容包括粒子、3% 概率、偏移、计时节点音效、155 tick 时长和完成状态 `machine_finish`。
+- Java：`DecoRule` 新增 `Tick`／`Cue` 记录。`DecoController.refreshTicker()` 在交互后和 `onLoad` 时，按当前状态在家具所属 region 调度器上启动每 tick 任务，任务在 `tryEnterResources()` 读门内执行。龙头和茶壶在 20 格内有玩家时运行；面包机计时到点后切换到 `machine_finish`。状态改变或家具失效时，任务自行结束。
+- 茶壶 `floats[0]` 的 0–4 循环已经写进数据（`cycle`），展示实体的模型数值同步留到后续批次实现。
+
+剩余：交互、组件和谓词 54 条，overlay 72 条。原有 OPEN 项保持原样。
+
 ## 2026-12-08 Deco 面包机放入与取出
 
 Deco 导入报告的 pending 从 133 条降到 131 条，本批移出面包机 2 条。`bread/trans/put_bread` 转成"切换状态＋扣 1 个面包（`consume`）＋`entity.item_frame.add_item`"。`bread/trans/take_bread` 由 Shift 右键触发，转成"切换状态＋发放 1 个面包（`gives`）＋`entity.item_frame.remove_item`"。Java 端直接复用已有的 `consume` 和 `gives` 流程，本批没有改动 Java 文件。

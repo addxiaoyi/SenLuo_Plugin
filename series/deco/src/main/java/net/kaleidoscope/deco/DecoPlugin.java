@@ -17,6 +17,7 @@ public final class DecoPlugin extends SeriesPlugin {
     private java.util.Set<String> styles;
     org.bukkit.NamespacedKey stateKey() { return stateKey; }
     java.util.Set<String> styles() { return styles; }
+    java.util.Collection<Entry> entries() { return entries.values(); }
     Entry entry(String id) { return java.util.Objects.requireNonNull(entries.get(id), "Unknown Deco state: " + id); }
     boolean reachable(String origin, String target) {
         java.util.Set<String> visited = new java.util.HashSet<>();

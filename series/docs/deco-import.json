@@ -119,9 +119,6 @@
     "Interaction action pending: Event pending: custom: kaleidoscope:bar/events/painting/trans/add (2 uses)",
     "Interaction action pending: Function has additional behavior: kaleidoscope:bar/events/painting/trans/wax",
     "Interaction action pending: Event pending: custom: kaleidoscope:bar/events/sofa/mode_switch (2 uses)",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:bar/trans/tap/open",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:bar/trans/tap/close",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/start",
     "Interaction action pending: Function has additional behavior: kaleidoscope:bread/trans/take_slice",
     "Interaction action pending: Function has additional behavior: kaleidoscope:lab/trans/leave_me_alone_box/open",
     "Interaction predicate pending: kaleidoscope:ctrl",
@@ -136,8 +133,6 @@
     "Interaction item components pending: {'minecraft:custom_data': {'kaleidoscope': 'teacup'}} (3 uses)",
     "Interaction action pending: Event pending: custom: kaleidoscope:cookery_plus/events/destruct/teacup",
     "Interaction action pending: Function has additional behavior: kaleidoscope:cookery_plus/trans/teacup/take (3 uses)",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:cookery_plus/trans/teapot/boil",
-    "Interaction action pending: Function has additional behavior: kaleidoscope:cookery_plus/trans/teapot/calm",
     "only literal registered furniture exported; GUI-only models are not items",
     "source-driven simple transitions and sofa dye/modes supported; additional scripted events are individually reported",
     "Deco namespaces are prefixed with kdeco_ to prevent collisions with the full gameplay mods"

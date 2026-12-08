@@ -12135,9 +12135,28 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bar/tap_open",
+          "sounds": [
+            "minecraft:entity.copper_golem.spin",
+            "minecraft:entity.copper_golem.spin",
+            "minecraft:entity.copper_golem.spin"
+          ],
+          "pending": false,
+          "tick": {
+            "particle": "dripping_water",
+            "chance": 0.03,
+            "offset": [
+              0.0,
+              0.2,
+              0.0
+            ],
+            "spread": 0.05,
+            "count": 1,
+            "cycle": 0,
+            "duration": 0,
+            "cues": [],
+            "finish": ""
+          }
         }
       ]
     },
@@ -12150,9 +12169,13 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bar/tap_closed",
+          "sounds": [
+            "minecraft:entity.copper_golem.spin",
+            "minecraft:entity.copper_golem.spin",
+            "minecraft:entity.copper_golem.spin"
+          ],
+          "pending": false
         }
       ]
     },
@@ -12182,9 +12205,124 @@
           "inputs": [],
           "wand": false,
           "sneak": 1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bread/machine_process",
+          "sounds": [
+            "minecraft:ui.button.click"
+          ],
+          "pending": false,
+          "tick": {
+            "particle": "",
+            "chance": 0.0,
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "spread": 0.0,
+            "count": 0,
+            "cycle": 0,
+            "duration": 155,
+            "cues": [
+              {
+                "tick": 1,
+                "sounds": [
+                  "minecraft:block.beacon.ambient",
+                  "minecraft:entity.arrow.hit_player"
+                ]
+              },
+              {
+                "tick": 20,
+                "sounds": [
+                  "minecraft:block.piston.extend"
+                ]
+              },
+              {
+                "tick": 34,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 44,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 54,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 64,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 74,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 84,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 94,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 104,
+                "sounds": [
+                  "minecraft:block.piston.extend",
+                  "minecraft:item.axe.wax_off",
+                  "minecraft:block.copper_golem_statue.step",
+                  "minecraft:block.copper_golem_statue.step"
+                ]
+              },
+              {
+                "tick": 135,
+                "sounds": [
+                  "minecraft:block.piston.contract"
+                ]
+              },
+              {
+                "tick": 155,
+                "sounds": [
+                  "minecraft:entity.arrow.hit_player"
+                ]
+              }
+            ],
+            "finish": "kaleidoscope_deco:kaleidoscope_bread/machine_finish"
+          }
         },
         {
           "inputs": [],
@@ -16842,9 +16980,27 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:teapot_boil",
+          "sounds": [
+            "minecraft:block.fire.extinguish",
+            "minecraft:block.decorated_pot.hit"
+          ],
+          "pending": false,
+          "tick": {
+            "particle": "poof",
+            "chance": 0.03,
+            "offset": [
+              -0.6,
+              0.8,
+              0.0
+            ],
+            "spread": 0.05,
+            "count": 2,
+            "cycle": 5,
+            "duration": 0,
+            "cues": [],
+            "finish": ""
+          }
         }
       ]
     },
@@ -16857,9 +17013,11 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:teapot",
+          "sounds": [
+            "minecraft:block.decorated_pot.hit"
+          ],
+          "pending": false
         }
       ]
     },

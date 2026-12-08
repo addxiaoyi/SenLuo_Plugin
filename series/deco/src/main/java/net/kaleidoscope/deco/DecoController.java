@@ -71,6 +71,55 @@ final class DecoController extends InteractiveFurniture {
         if (!rule.target().isEmpty() && !transition(player, rule)) return;
         for (String sound : rule.sounds()) location().getWorld().playSound(location(), sound.replace("kaleidoscope:", "kdeco_kaleidoscope:"), SoundCategory.BLOCKS, 1, 1);
         if (rule.eat() != null) eat(player, rule.eat());
+        refreshTicker();
+    }
+
+    private io.papermc.paper.threadedregions.scheduler.ScheduledTask ticker;
+    private int tickCount;
+
+    /** Finds the continuous behavior attached to the current state by any rule that enters it. */
+    private DecoRule.Tick currentTick() {
+        for (DecoPlugin.Entry entry : deco.entries())
+            for (DecoRule rule : entry.rules())
+                if (rule.tick() != null && rule.target().equals(state)) return rule.tick();
+        return null;
+    }
+
+    /** Runs the state's tick behavior on the furniture's own region thread, inside the CE read gate. */
+    private void refreshTicker() {
+        if (ticker != null) { ticker.cancel(); ticker = null; }
+        DecoRule.Tick tick = currentTick();
+        if (tick == null || !operational()) return;
+        tickCount = 0;
+        String owner = state;
+        ticker = Bukkit.getRegionScheduler().runAtFixedRate(deco, location(), task -> {
+            if (!furniture().isValid() || !owner.equals(state) || !operational()) { task.cancel(); return; }
+            try (var guard = deco.tryEnterResources()) {
+                if (guard == null) return;
+                var at = location();
+                var world = at.getWorld();
+                // Source tick functions run only while a player stands within 20 blocks.
+                if (tick.duration() == 0 && world.getNearbyPlayers(at, 20).isEmpty()) return;
+                tickCount++;
+                if (!tick.particle().isEmpty() && ThreadLocalRandom.current().nextDouble() < tick.chance()) {
+                    var particle = org.bukkit.Registry.PARTICLE_TYPE.get(NamespacedKey.minecraft(tick.particle()));
+                    if (particle != null) world.spawnParticle(particle, at.clone().add(tick.offset().get(0), tick.offset().get(1),
+                            tick.offset().get(2)), tick.count(), tick.spread(), tick.spread(), tick.spread(), 0);
+                }
+                for (DecoRule.Cue cue : tick.cues())
+                    if (cue.tick() == tickCount) for (String sound : cue.sounds())
+                        world.playSound(at, sound, SoundCategory.BLOCKS, 0.5f, 1);
+                if (tick.duration() > 0 && tickCount >= tick.duration() && !tick.finish().isEmpty()) {
+                    task.cancel();
+                    String next = tick.finish();
+                    if (furniture().setVariant(variant(next))) {
+                        state = next;
+                        furniture().setSourceItem(sourceItem(next));
+                        changed();
+                    }
+                }
+            }
+        }, 1L, 1L);
     }
 
     /** Hands taken basket items to the player on the player's region thread inside the CE read gate. */
@@ -220,7 +269,7 @@ final class DecoController extends InteractiveFurniture {
         return ItemStackUtils.getBukkitStack(item);
     }
 
-    @Override public void onLoad() { if (!blocked()) { furniture().setVariant(variant(state)); saveSource(); } }
+    @Override public void onLoad() { if (!blocked()) { furniture().setVariant(variant(state)); saveSource(); refreshTicker(); } }
     @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }
     @Override public void loadCustomDataFromItem(net.momirealms.craftengine.core.item.Item item) {
         ItemStack original = bukkitStack(item);
