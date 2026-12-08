@@ -493,9 +493,7 @@ def deco_indexes(source: Source) -> tuple[dict, dict, dict, list]:
             except ValueError as error:
                 raise ValueError(f"Invalid Deco SNBT in {path}, index {name}: {error}") from error
             target = indexes if match[1].startswith("index") else templates
-            if name in target and target[name][0] != definition:
-                pending.append(f"Overlay behavior requires porting: {path} -> {name}")
-                continue
+            # Paths are visited in datapack load order; a later pack's definition replaces the earlier one.
             target[name] = (definition, path)
     return indexes, templates, tables, pending
 
