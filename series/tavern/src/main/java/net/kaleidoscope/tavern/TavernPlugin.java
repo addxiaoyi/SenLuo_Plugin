@@ -55,6 +55,8 @@ public final class TavernPlugin extends SeriesPlugin {
         command("ktavern", (sender, command, label, args) -> {
             if (!(sender instanceof Player player)) { sender.sendMessage("请在游戏内使用。"); return true; }
             attempt(player, () -> {
+              try (var guard = tryEnterResources()) {
+                if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
                 if (args.length == 1 && args[0].equalsIgnoreCase("kit") && player.hasPermission("kaleidoscopetavern.admin")) {
                     var kit = List.of(Items.create("kaleidoscope_tavern:barrel"), Items.create("kaleidoscope_tavern:pressing_tub"),
                             Items.create("kaleidoscope_tavern:empty_bottle").asQuantity(16),
@@ -62,6 +64,7 @@ public final class TavernPlugin extends SeriesPlugin {
                             Items.create("kaleidoscope_tavern:tap"), Items.create("kaleidoscope_tavern:shaker"), Items.create("kaleidoscope_tavern:empty_glassware").asQuantity(16));
                     if (!InventoryTrade.exchange(player.getInventory(), s -> false, 0, kit)) player.sendMessage("背包空间不足。");
                 } else recipes(player);
+              }
             });
             return true;
         });

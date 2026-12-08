@@ -36,6 +36,14 @@ public final class PressingController extends InteractiveFurniture {
     @Override public boolean hasContents() { return ingredients != null || amount > 0; }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         String id = Items.id(held);
         if (held.isEmpty()) {
@@ -85,6 +93,14 @@ public final class PressingController extends InteractiveFurniture {
 
     private void tick() {
         if (!operational() || isInteracting() || ingredients == null || amount >= 1000) { falls.clear(); return; }
+        // While resources reload, the saved state waits for the next tick.
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) watchPresses();
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void watchPresses() {
         var center = location();
         Set<UUID> nearby = new HashSet<>();
         for (var viewer : furniture().trackedBy()) {
@@ -124,7 +140,10 @@ public final class PressingController extends InteractiveFurniture {
     }
 
     @Override public void onLoad() {
-        if (!blocked() && amount > 0) refreshLiquid();
+        if (blocked() || amount <= 0) return;
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) refreshLiquid();
+        }
     }
 
     @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }

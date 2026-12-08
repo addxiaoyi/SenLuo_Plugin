@@ -45,6 +45,14 @@ final class GrapeController extends InteractiveFurniture {
     @Override public void postRemove(net.momirealms.craftengine.core.entity.player.Player player) { tavern.grapes.remove(this); }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         String id = Items.id(held);
         if (!growth.planted()) {
@@ -175,7 +183,8 @@ final class GrapeController extends InteractiveFurniture {
 
     private void tick() {
         if (!operational() || isInteracting() || failed || !growth.planted()) return;
-        try { grow(); }
+        // While resources reload, the saved state waits for the next tick.
+        try (var guard = plugin.tryEnterResources()) { if (guard != null) grow(); }
         catch (RuntimeException exception) {
             failed = true;
             plugin.getLogger().log(java.util.logging.Level.SEVERE, "葡萄生长已停止，存档已保留：" + location(), exception);

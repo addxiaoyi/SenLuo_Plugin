@@ -50,6 +50,14 @@ public final class BarrelController extends InteractiveFurniture {
     }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         String id = Items.id(held);
         if (batch != null) { extract(player, held, id); return; }
@@ -165,6 +173,14 @@ public final class BarrelController extends InteractiveFurniture {
 
     private void tick() {
         if (!operational() || isInteracting() || open || failed || (batch != null && batch.level() == BrewBatch.MAX_LEVEL)) return;
+        // While resources reload, the saved state waits for the next tick.
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) advance();
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void advance() {
         if (++checkTicks < BrewBatch.CHECK_INTERVAL) return;
         checkTicks = 0;
         if (batch != null) { batch.pulse(); changed(); return; }

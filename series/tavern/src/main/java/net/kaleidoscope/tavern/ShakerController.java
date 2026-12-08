@@ -33,6 +33,14 @@ public final class ShakerController extends InteractiveFurniture {
     @Override public boolean hasContents() { return cocktail != null || Arrays.stream(slots).anyMatch(Objects::nonNull); }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         if (!mixing && player.isSneaking() && Items.id(held).equals("kaleidoscope_tavern:shaker")) {
             transfer(player, held);
@@ -89,7 +97,8 @@ public final class ShakerController extends InteractiveFurniture {
         ticks++;
         if (ticks % 10 == 0) location().getWorld().playSound(location(), Sound.ITEM_BOTTLE_FILL, 0.5f, 1.2f);
         if (ticks >= ShakerTiming.TIMEOUT) {
-            try { finish(); }
+            // While resources reload, mixing stays active and finishes on a later tick.
+            try (var guard = plugin.tryEnterResources()) { if (guard != null) finish(); }
             catch (RuntimeException exception) {
                 plugin.getLogger().log(java.util.logging.Level.SEVERE, "调酒产出失败，原料已保留：" + location(), exception);
             }
@@ -115,7 +124,9 @@ public final class ShakerController extends InteractiveFurniture {
 
     private void syncSource() {
         if (blocked()) return;
-        prepareContents(new ShakerContents(slots, cocktail)).run();
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) prepareContents(new ShakerContents(slots, cocktail)).run();
+        }
     }
 
     private java.util.function.BooleanSupplier prepareCommit(ShakerContents next) {

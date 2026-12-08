@@ -39,7 +39,10 @@ final class SandwichBoardController extends InteractiveFurniture {
         // CE invokes onLoad inside the spawn consumer before the metadata entity
         // is valid. Its onPlace callback runs after world insertion and restores
         // the variant; setVariant must not be called during the earlier phase.
-        if (!blocked() && furniture().isValid()) refresh();
+        if (blocked() || !furniture().isValid()) return;
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard != null) refresh();
+        }
     }
     @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }
     @Override public void onUnload() { loaded = false; tavern.boards.remove(this); }
@@ -51,6 +54,14 @@ final class SandwichBoardController extends InteractiveFurniture {
     }
 
     @Override protected void interact(Player player) {
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return; }
+            use(player);
+        }
+    }
+
+    // Runs with an admitted resource guard.
+    private void use(Player player) {
         if (!operational() || player.getGameMode() == GameMode.SPECTATOR || !accessible(player)) return;
         ItemStack held = player.getInventory().getItemInMainHand();
         SandwichBoardState before = state;

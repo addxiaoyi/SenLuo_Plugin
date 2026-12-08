@@ -82,7 +82,10 @@ final class MolotovController extends FurnitureController {
         int slot = MolotovPhysics.clickedSlot(storage, MolotovPhysics.facing(anchor.getYaw()), face,
                 point.x() - anchor.getX(), point.y() - anchor.getY(), point.z() - anchor.getZ());
         if (slot < 0 || !accessible(player)) return InteractionResult.FAIL;
-        interact(player, slot);
+        try (var guard = plugin.tryEnterResources()) {
+            if (guard == null) { player.sendMessage("资源正在重载，请稍后再试。"); return InteractionResult.FAIL; }
+            interact(player, slot);
+        }
         return InteractionResult.SUCCESS_AND_CANCEL;
     }
 
