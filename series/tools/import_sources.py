@@ -680,6 +680,12 @@ def deco(source: Source) -> tuple[dict, dict, dict, list]:
     elif getattr(source, "name", None) == "KaleidoscopeDeco":
         raise ValueError(f"Pinned Deco source is missing seating index: {SEATING_SOURCE}")
     pending = [f"{message} ({count} uses)" if count > 1 else message for message, count in Counter(pending).items()]
+    # Source loot table kaleidoscope:bread/bread_slice: firework_star with slice model, 1s consumable, food 1/2.
+    slice_item = item("kaleidoscope_deco:kaleidoscope_bread/slice", "kdeco_kaleidoscope_bread:item/slice",
+                      "item.kaleidoscope_bread.slice")
+    slice_item["data"]["components"] = {"minecraft:consumable": {"consume_seconds": 1},
+                                         "minecraft:food": {"can_always_eat": False, "saturation": 2, "nutrition": 1}}
+    items["kaleidoscope_deco:kaleidoscope_bread/slice"] = slice_item
     items["kaleidoscope_deco:state_tool"] = item("kaleidoscope_deco:state_tool", "minecraft:item/stick", "家具状态工具", max_stack=1)
     return {"entries": entries, "styles": styles}, {"items": items, "furniture": furnishings, "recipes": recipes}, assets, pending + [
         "only literal registered furniture exported; GUI-only models are not items",

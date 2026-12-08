@@ -68,6 +68,7 @@ final class DecoController extends InteractiveFurniture {
         DecoRule rule = rule(player);
         if (rule == null) return;
         if (rule.pending()) { player.sendMessage("这件家具的特殊事件尚未移植，当前状态已保留。"); return; }
+        if (rule.dispose() > 0) dispose(player, rule.dispose());
         if (!rule.target().isEmpty() && !transition(player, rule)) return;
         for (String sound : rule.sounds()) location().getWorld().playSound(location(), sound.replace("kaleidoscope:", "kdeco_kaleidoscope:"), SoundCategory.BLOCKS, 1, 1);
         if (rule.eat() != null) eat(player, rule.eat());
@@ -76,6 +77,19 @@ final class DecoController extends InteractiveFurniture {
 
     private io.papermc.paper.threadedregions.scheduler.ScheduledTask ticker;
     private int tickCount;
+    private static final String BIN_KEY = "kaleidoscope_deco:bin_v1";
+    /** Source rubbish bin: newest stack first, list capped at the rule's size. */
+    private final java.util.ArrayList<ItemStack> bin = new java.util.ArrayList<>();
+
+    private void dispose(Player player, int limit) {
+        var inventory = player.getInventory();
+        ItemStack held = inventory.getItemInMainHand();
+        if (held.isEmpty()) return;
+        bin.add(0, held.clone());
+        while (bin.size() > limit) bin.remove(bin.size() - 1);
+        inventory.setItemInMainHand(null);
+        changed();
+    }
 
     /** Finds the continuous behavior attached to the current state by any rule that enters it. */
     private DecoRule.Tick currentTick() {
@@ -106,6 +120,8 @@ final class DecoController extends InteractiveFurniture {
                     if (particle != null) world.spawnParticle(particle, at.clone().add(tick.offset().get(0), tick.offset().get(1),
                             tick.offset().get(2)), tick.count(), tick.spread(), tick.spread(), tick.spread(), 0);
                 }
+                // Source teapot/tick stores the boil timer (0..cycle) into the display's custom_model_data floats[0].
+                if (tick.cycle() > 0) cycleModel(tickCount % (tick.cycle() + 1));
                 for (DecoRule.Cue cue : tick.cues())
                     if (cue.tick() == tickCount) for (String sound : cue.sounds())
                         world.playSound(at, sound, SoundCategory.BLOCKS, 0.5f, 1);
@@ -120,6 +136,19 @@ final class DecoController extends InteractiveFurniture {
                 }
             }
         }, 1L, 1L);
+    }
+
+    /** Writes the cycle value onto the source item; CE merges source components into the display item. */
+    private void cycleModel(int value) {
+        var current = furniture().sourceItem();
+        ItemStack stack = current == null ? Items.create(furniture().id().asString()) : bukkitStack(current).asQuantity(1);
+        var meta = stack.getItemMeta();
+        var data = meta.getCustomModelDataComponent();
+        data.setFloats(List.of((float) value));
+        meta.setCustomModelDataComponent(data);
+        stack.setItemMeta(meta);
+        furniture().setSourceItem(BukkitItemManager.instance().wrap(stack));
+        furniture().refreshElements();
     }
 
     /** Hands taken basket items to the player on the player's region thread inside the CE read gate. */
@@ -288,6 +317,9 @@ final class DecoController extends InteractiveFurniture {
     @Override public void saveCustomData(CompoundTag root) {
         if (preserveRejected(root)) return;
         root.put(SAVE_KEY, savedState(state));
+        CompoundTag stacks = new CompoundTag();
+        for (int i = 0; i < bin.size(); i++) net.kaleidoscope.series.SavedItems.put(stacks, String.valueOf(i), bin.get(i));
+        root.put(BIN_KEY, stacks);
     }
 
     private CompoundTag savedState(String nextState) {
@@ -308,6 +340,12 @@ final class DecoController extends InteractiveFurniture {
             state = SavedState.text(saved, "state"); color = SavedState.text(saved, "color"); mode = SavedState.text(saved, "mode");
             if (!COLORS.contains(color) || !MODES.contains(mode) || !deco.reachable(furniture().id().asString(), state))
                 throw new IllegalArgumentException("Unknown or unrelated Deco state");
+            bin.clear();
+            if (root.containsKey(BIN_KEY)) {
+                CompoundTag stacks = root.getCompound(BIN_KEY);
+                for (int i = 0; stacks.containsKey(String.valueOf(i)); i++)
+                    bin.add(net.kaleidoscope.series.SavedItems.get(stacks, String.valueOf(i), 99));
+            }
         });
     }
 }

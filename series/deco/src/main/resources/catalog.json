@@ -12422,9 +12422,21 @@
           "inputs": [],
           "wand": false,
           "sneak": 1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:kaleidoscope_bread/machine_open_empty",
+          "sounds": [
+            "minecraft:entity.item_frame.remove_item"
+          ],
+          "pending": false,
+          "gives": [
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice",
+            "kaleidoscope_deco:kaleidoscope_bread/slice"
+          ]
         },
         {
           "inputs": [],
@@ -14881,9 +14893,13 @@
           ],
           "wand": false,
           "sneak": -1,
-          "target": "",
-          "sounds": [],
-          "pending": true
+          "target": "kaleidoscope_deco:rubbish_bin",
+          "sounds": [
+            "minecraft:block.copper_trapdoor.close",
+            "minecraft:block.lava.extinguish"
+          ],
+          "pending": false,
+          "dispose": 3
         },
         {
           "inputs": [],

@@ -10,6 +10,18 @@
 
 验证：`./gradlew -p series :common:compileJava :tavern:compileJava` 通过。Paper／Folia 实服重载期间的饮用流程验证仍为 OPEN，其余 OPEN 项保持原样。
 
+## 2026-12-08 Deco 面包片、垃圾桶与茶壶模型循环
+
+Deco 导入报告的 pending 从 126 条降到 124 条，本批移出 2 条：`bread/trans/take_slice` 和 `cookery_plus/trans/rubbish_bin/dispose`。
+
+- 面包片：源战利品表 `kaleidoscope:bread/bread_slice` 每次抽 1 份，`take_slice` 执行 8 次，所以转成“切换状态＋发放 8 个 `kaleidoscope_deco:kaleidoscope_bread/slice`（沿用 `gives`）＋`entity.item_frame.remove_item`”。`import_sources.py` 新增面包片物品定义：1 秒食用时间，饱食 1，饱和 2。item_definitions 因此从 1340 增至 1341，pack-validation 的 items 与 reachable_custom_models 各加 1。
+- 垃圾桶：`DecoRule` 新增 `dispose` 字段（值为 3）。`DecoController.dispose()` 把主手物品放到列表最前面，列表保留最近 3 组，随后清空主手，音效为 `block.copper_trapdoor.close` 与 `block.lava.extinguish`。列表通过 `SavedItems` 存入 `kaleidoscope_deco:bin_v1`，加载时按序号读回。
+- 茶壶：上一批留待后续的 `floats[0]` 0–4 循环已完成。ticker 每 tick 把循环值写进家具来源物品的 custom_model_data，再调用 `refreshElements()` 刷新展示。
+
+验证：`./gradlew -p series :common:compileJava :deco:compileJava` 通过。实机效果（面包片发放、垃圾桶存档恢复、茶壶模型变化）仍 OPEN。工作区里 `tavern/Drinks.java` 的 8 行改动属于本批范围以外，保持原样，暂存时排除。
+
+剩余：交互、组件和谓词 52 条，overlay 72 条。原有 OPEN 项保持原样。
+
 ## 2026-12-08 Deco 持续运行组（茶壶、龙头、面包机计时）
 
 Deco 导入报告的 pending 从 131 条降到 126 条，本批移出 5 条：`bar/trans/tap/open`、`tap/close`、`cookery_plus/trans/teapot/boil`、`teapot/calm`、`bread/trans/start`。

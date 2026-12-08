@@ -75,6 +75,11 @@ TICK_FUNCTIONS = {
                  {"tick": 155, "sounds": ["minecraft:entity.arrow.hit_player"]}],
         "finish": "kaleidoscope_deco:kaleidoscope_bread/machine_finish"}),
 }
+# Source loot table kaleidoscope:bread/bread_slice rolls once per command; take_slice runs it 8 times.
+BREAD_SLICE = "kaleidoscope:bread/trans/take_slice"
+SLICE_ITEM = "kaleidoscope_deco:kaleidoscope_bread/slice"
+# Source dispose keeps the held stack at the front of a 3-stack list and empties the main hand.
+BIN_DISPOSE = "kaleidoscope:cookery_plus/trans/rubbish_bin/dispose"
 BREAD_PUT = "kaleidoscope:bread/trans/put_bread"
 BREAD_TAKE = "kaleidoscope:bread/trans/take_bread"
 MEAL_PREFIX = "kaleidoscope_meals:effect/eat/"
@@ -243,6 +248,12 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                         rule["sounds"].extend(sounds)
                         if tick:
                             rule["tick"] = copy.deepcopy(tick)
+                    elif function == BREAD_SLICE:
+                        rule["gives"] = [SLICE_ITEM] * 8
+                        rule["sounds"].append("minecraft:entity.item_frame.remove_item")
+                    elif function == BIN_DISPOSE:
+                        rule["dispose"] = 3
+                        rule["sounds"].extend(["minecraft:block.copper_trapdoor.close", "minecraft:block.lava.extinguish"])
                     elif function == BREAD_PUT:
                         rule["consume"] = True
                         rule["sounds"].append("minecraft:entity.item_frame.add_item")
@@ -292,6 +303,7 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                 rule.pop("eat", None)
                 rule.pop("gives", None)
                 rule.pop("tick", None)
+                rule.pop("dispose", None)
                 converted.append(rule)
             pending.append(f"Interaction action pending: {error}")
     return converted

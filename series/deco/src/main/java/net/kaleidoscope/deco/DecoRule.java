@@ -4,7 +4,7 @@ import net.kaleidoscope.series.ItemIds;
 import java.util.List;
 
 public record DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
-                       boolean pending, boolean consume, List<String> drops, Eat eat, List<String> gives, Tick tick) {
+                       boolean pending, boolean consume, List<String> drops, Eat eat, List<String> gives, Tick tick, int dispose) {
     public record Cue(int tick, List<String> sounds) {
         public Cue { sounds = sounds == null ? List.of() : List.copyOf(sounds); sounds.forEach(ItemIds::require); }
     }
@@ -34,7 +34,7 @@ public record DecoRule(List<String> inputs, boolean wand, int sneak, String targ
 
     public DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
                     boolean pending, boolean consume, List<String> drops) {
-        this(inputs, wand, sneak, target, sounds, pending, consume, drops, null, List.of(), null);
+        this(inputs, wand, sneak, target, sounds, pending, consume, drops, null, List.of(), null, 0);
     }
 
     public DecoRule {
@@ -54,7 +54,7 @@ public record DecoRule(List<String> inputs, boolean wand, int sneak, String targ
     }
 
     DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds, boolean pending) {
-        this(inputs, wand, sneak, target, sounds, pending, false, List.of(), null, List.of(), null);
+        this(inputs, wand, sneak, target, sounds, pending, false, List.of(), null, List.of(), null, 0);
     }
 
     boolean matches(String held, boolean sneaking, java.util.function.Predicate<String> tag) {
