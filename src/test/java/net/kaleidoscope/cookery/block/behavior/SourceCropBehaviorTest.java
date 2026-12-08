@@ -68,14 +68,15 @@ class SourceCropBehaviorTest {
         var behavior = behavior(definition, age, SourceCropBehavior.Crop.TOMATO);
         var state = mock(ImmutableBlockState.class, RETURNS_DEEP_STUBS);
         when(definition.variantProvider()).thenReturn(variants);
+        when(definition.id()).thenReturn(Key.of("kaleidoscopecookery:tomato_crop"));
         when(variants.states()).thenReturn(ImmutableList.of(state));
         when(state.owner().value()).thenReturn(definition);
+        when(state.behavior().getFirst(SourceCropBehavior.class)).thenReturn(behavior);
         for (int value = 0; value < 8; value++) {
             doReturn(value).when(state).get(age);
             assertEquals(value < 7, behavior.canRandomlyTick(state));
             assertEquals(value < 7, behavior.canReceiveBonemeal(state));
         }
-        assertTrue(behavior.isBonemealSuccess(null, new Object[0]));
     }
 
     @Test void nativeBonemealReadGuardSpansTargetCheckAndPerformCallback() throws Exception {
@@ -89,27 +90,84 @@ class SourceCropBehaviorTest {
         var gate = new CeResourceReadGate(operations, () -> true);
         assertTrue(gate.publish(new Object(), () -> true));
         when(definition.variantProvider()).thenReturn(variants);
+        when(definition.id()).thenReturn(Key.of("kaleidoscopecookery:tomato_crop"));
         when(variants.states()).thenReturn(ImmutableList.of(state));
         when(state.owner().value()).thenReturn(definition);
+        when(state.behavior().getFirst(SourceCropBehavior.class)).thenReturn(behavior);
         doReturn(0).when(state).get(age);
         when(plugin.isEnabled()).thenReturn(true);
         when(plugin.sourceCropReadGate()).thenReturn(gate);
         Object target = new Object();
 
         try (var plugins = mockStatic(KaleidoscopeCookeryPlugin.class, CALLS_REAL_METHODS);
-             var states = mockStatic(BlockStateUtils.class)) {
+             var states = mockStatic(BlockStateUtils.class);
+             var levels = mockStatic(ServerLevels.class)) {
             plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
             states.when(() -> BlockStateUtils.getOptionalCustomBlockState(target)).thenReturn(Optional.of(state));
 
             assertTrue(behavior.isValidBonemealTarget(null, new Object[]{null, null, target}));
             assertThrows(ResourceOperationCoordinator.BusyException.class, operations::acquire);
             gate.invalidate();
-            assertTrue(behavior.isBonemealSuccess(null, new Object[0]));
             assertThrows(ResourceOperationCoordinator.BusyException.class, operations::acquire);
 
-            doReturn(7).when(state).get(age);
             behavior.performBonemeal(null, new Object[]{null, null, null, target});
             try (var writer = operations.acquire()) { assertTrue(operations.isBusy()); }
+        }
+    }
+
+    @Test void supportReplayUsesOnlyTheCurrentBehaviorForTheRecordedCrop() throws Exception {
+        var tomato = Key.of("kaleidoscopecookery:tomato_crop");
+        var lettuce = Key.of("kaleidoscopecookery:lettuce_crop");
+        var definition = mock(BlockDefinition.class);
+        var oldDefinition = mock(BlockDefinition.class);
+        var age = IntegerProperty.create("age", 0, 7, 0);
+        var oldBehavior = behavior(oldDefinition, age, SourceCropBehavior.Crop.TOMATO);
+        var currentBehavior = behavior(definition, age, SourceCropBehavior.Crop.TOMATO);
+        var state = mock(ImmutableBlockState.class, RETURNS_DEEP_STUBS);
+        when(state.owner().value()).thenReturn(definition);
+        when(definition.id()).thenReturn(lettuce);
+        assertNull(SourceCropBehavior.supportBehavior(state, tomato));
+        verify(state, never()).behavior();
+
+        when(definition.id()).thenReturn(tomato);
+        when(state.behavior().getFirst(SourceCropBehavior.class)).thenReturn(oldBehavior, currentBehavior);
+        assertNull(SourceCropBehavior.supportBehavior(state, tomato));
+        assertSame(currentBehavior, SourceCropBehavior.supportBehavior(state, tomato));
+    }
+
+    @Test void randomTicksAndNativeBonemealStopAtMaturity() throws Exception {
+        var age = IntegerProperty.create("age", 0, 7, 0);
+        var definition = mock(BlockDefinition.class);
+        var variants = mock(BlockStateVariantProvider.class);
+        var behavior = behavior(definition, age, SourceCropBehavior.Crop.TOMATO);
+        var state = mock(ImmutableBlockState.class, RETURNS_DEEP_STUBS);
+        var plugin = mock(KaleidoscopeCookeryPlugin.class);
+        var operations = new ResourceOperationCoordinator();
+        var gate = new CeResourceReadGate(operations, () -> true);
+        assertTrue(gate.publish(new Object(), () -> true));
+        when(plugin.isEnabled()).thenReturn(true);
+        when(plugin.sourceCropReadGate()).thenReturn(gate);
+        when(definition.variantProvider()).thenReturn(variants);
+        when(variants.states()).thenReturn(ImmutableList.of(state));
+        when(state.owner().value()).thenReturn(definition);
+        when(definition.id()).thenReturn(Key.of("kaleidoscopecookery:tomato_crop"));
+        when(state.behavior().getFirst(SourceCropBehavior.class)).thenReturn(behavior);
+        Object raw = new Object();
+        try (var plugins = mockStatic(KaleidoscopeCookeryPlugin.class, CALLS_REAL_METHODS);
+             var states = mockStatic(BlockStateUtils.class);
+             var levels = mockStatic(ServerLevels.class)) {
+            plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
+            states.when(() -> BlockStateUtils.getOptionalCustomBlockState(raw)).thenReturn(Optional.of(state));
+            for (int value = 0; value < 8; value++) {
+                doReturn(value).when(state).get(age);
+                assertEquals(value < 7, behavior.canRandomlyTick(state));
+                boolean target = behavior.isValidBonemealTarget(null, new Object[]{null, null, raw});
+                assertEquals(value < 7, target);
+                // Release the retained transaction guard through the native perform callback.
+                if (target) behavior.performBonemeal(null, new Object[]{null, null, null, raw});
+                assertFalse(operations.isBusy());
+            }
+            assertTrue(behavior.isBonemealSuccess(null, new Object[0]));
         }
     }
 
@@ -123,6 +181,21 @@ class SourceCropBehaviorTest {
              var states = mockStatic(BlockStateUtils.class)) {
             plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
             assertFalse(behavior.isValidBonemealTarget(null, new Object[]{null, null, target}));
+            states.verifyNoInteractions();
+        }
+    }
+
+    @Test void bonemealTargetFailsClosedWithoutDecodingAnUnpublishedGeneration() throws Exception {
+        var behavior = behavior(IntegerProperty.create("age", 0, 7, 0), SourceCropBehavior.Crop.TOMATO);
+        var plugin = mock(KaleidoscopeCookeryPlugin.class);
+        when(plugin.isEnabled()).thenReturn(true);
+        when(plugin.sourceCropReadGate()).thenReturn(null);
+        Object raw = new Object();
+        try (var plugins = mockStatic(KaleidoscopeCookeryPlugin.class, CALLS_REAL_METHODS);
+             var states = mockStatic(BlockStateUtils.class)) {
+            plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
+            assertFalse(behavior.isValidBonemealTarget(null, new Object[]{null, null, raw}));
+            assertFalse(behavior.isBonemealSuccess(null, new Object[0]));
             states.verifyNoInteractions();
         }
     }
@@ -185,30 +258,13 @@ class SourceCropBehaviorTest {
         when(plugin.sourceCropSupportRecovery()).thenReturn(recovery);
         Object level = new Object(), pos = new Object(), rawState = new Object();
         try (var plugins = mockStatic(KaleidoscopeCookeryPlugin.class, CALLS_REAL_METHODS);
-             var states = mockStatic(BlockStateUtils.class)) {
+             var states = mockStatic(BlockStateUtils.class);
+             var levels = mockStatic(ServerLevels.class)) {
             plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
+            // A non-server level exits before any CE read or recovery request.
             behavior.tick(null, new Object[]{rawState, level, pos});
-            verify(recovery).deferTick(level, pos);
+            verifyNoInteractions(recovery);
             assertTrue(behavior.canSurvive(null, rawState, level, pos));
-            states.verifyNoInteractions();
-        }
-    }
-
-    @Test void unavailableShapeUpdatesKeepTheOriginalStateAndQueueRecovery() throws Exception {
-        var behavior = behavior(IntegerProperty.create("age", 0, 7, 0), SourceCropBehavior.Crop.TOMATO);
-        var plugin = mock(KaleidoscopeCookeryPlugin.class);
-        var recovery = mock(SourceCropSupportRecovery.class);
-        when(plugin.isEnabled()).thenReturn(true);
-        when(plugin.sourceCropReadGate()).thenReturn(new CeResourceReadGate(new ResourceOperationCoordinator(), () -> true));
-        when(plugin.sourceCropSupportRecovery()).thenReturn(recovery);
-        Object raw = new Object();
-        Object[] args = new Object[12];
-        java.util.Arrays.fill(args, raw);
-        try (var plugins = mockStatic(KaleidoscopeCookeryPlugin.class, CALLS_REAL_METHODS);
-             var states = mockStatic(BlockStateUtils.class)) {
-            plugins.when(KaleidoscopeCookeryPlugin::instance).thenReturn(plugin);
-            assertSame(raw, behavior.updateShape(null, args));
-            verify(recovery).deferTick(raw, raw);
             states.verifyNoInteractions();
         }
     }
@@ -230,10 +286,9 @@ class SourceCropBehaviorTest {
                 assertThrows(ResourceOperationCoordinator.BusyException.class, operations::acquire);
                 return Optional.of(oldState);
             });
-            behavior.tick(null, new Object[]{raw});
             assertTrue(behavior.canSurvive(null, raw, null, null));
             assertFalse(operations.isBusy());
-            states.verify(() -> BlockStateUtils.getOptionalCustomBlockState(raw), times(2));
+            states.verify(() -> BlockStateUtils.getOptionalCustomBlockState(raw), times(1));
         }
     }
 

@@ -10,7 +10,7 @@
 
 固定 CraftEngine 26.9.1 的 `BlockBehavior.useOnBlock` 在 Bukkit `PlayerInteractEvent` 分发内部执行。若此处直接调用原生 `ItemStack.useOn`，骨粉生长、捕获提交及消耗会早于后续监听器的取消；因此没有采用该捷径。
 
-Paper/Folia 1.21.11 的骨粉 fallback 会同步调用目标判定、成功判断和 `performBonemeal`，随后才扣除物品。源作物现在在有效目标判定中取得读门，并把同一个 guard 保留到 `performBonemeal` 完成，覆盖 CE 状态读取、生长事件和状态提交；若重载使读门停止新准入，已开始的骨粉操作仍可在持有的 lease 内完成。`performBonemeal` 返回后的原版物品扣除、外层捕获和进度处理仍在读门之外，因此这不是完整原生物品事务 wrapper。固定 CE 的原生 Block 子类没有拦截 `useItemOn`／`useWithoutItem`；额外定义同名行为方法不会获得调用。
+Paper/Folia 1.21.11 的骨粉 fallback 同步调用目标判定、成功判断和 `performBonemeal`，随后才扣除物品。源作物在有效目标判定中取得读门，并把同一 guard 保留到 `performBonemeal` 完成；执行时在所属 region 重新读取已加载方块，确认定义与行为代际后才写入成长。读门停止新准入时，已开始的骨粉操作仍在持有的 lease 内完成。`performBonemeal` 返回后的施肥事件取消、扣粉、创造模式恢复和进度处理位于读门之外，因此这项补强只保护回调内的 CE 读写，完整原生物品事务仍待实现。固定 CE 的原生 Block 子类没有拦截 `useItemOn`／`useWithoutItem`，额外定义的同名行为方法得到零次调用。
 
 ## 种植、镰刀与支撑检查
 
@@ -21,6 +21,10 @@ Paper/Folia 1.21.11 的骨粉 fallback 会同步调用目标判定、成功判�
 2026-11-21 补充复核：`tools/cookery_source_crops.py` 为三种作物的 24 个龄状态生成 `auto_state: lower_tripwire`。固定 CraftEngine 26.9.1 的 `BlockEventListener.onBlockPhysics` 只在 `getChangedType() == NOTE_BLOCK` 时触发音符方块链更新，不是源作物支撑检查的重放入口。Paper `ver/1.21.11` 分支的 `paper-server/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java` 中，`callBlockPhysicsEvent` 只在 `world instanceof Level` 时派发 Bukkit 物理事件；本次没有确认 tripwire 支撑更新实际调用该方法，也没有确认 Folia 重载期间的送达时序和区域线程归属。因此目前没有足够证据接入事件重放；支撑丢失仍保持未解决。
 
 同日以 JDK 21 定向强制运行 `SourceCropBehaviorTest`，10/10 通过，失败、错误、跳过均为 0。Gradle 单 worker、SerialGC、Gradle 堆上限 640 MiB、测试 JVM 堆上限 384 MiB；跳过 `shadowJar` 和 `acceptanceJar`，构建用时 68 秒且未发生 OOM。Python 生成器回归未运行，当前 shell 找不到 Python 可执行文件。
+
+2026-11-21 增加了有界支撑意图队列：`onPlace`、`updateShape` 以及 CE 忙时进入 Cookery 的原生 `tick` 会记录世界／坐标／作物定义键，再由 Paper/Folia `RegionScheduler` 将工作投递到对应区块的所属 region。回调只在 owner region 确认 chunk 已加载并取得资源读门后，重新解析当前 CE 状态，再调用 CE 26.9.1 的原生延迟支撑 tick；未知、替换或已移除的作物不会复用旧行为。容量为 2,048；每个全服 tick 最多派发 16 项并处理 16 项，首次投递与重试共用派发预算，原始延迟在队列等待后保留。dispatch claim 防止并发重复提交，调度异常清理 claim，世界卸载和插件关闭会清理并取消待处理工作。Java 回归验证 owner 调度坐标、初次突发限流、并发提交竞态、延迟合并、busy lease 重试、admission 异常清理、卸载保留／清理、关闭和容量边界。
+
+这只重放已成功进入 Cookery 的 intent。固定 CE reload 将方块委托替换为空行为期间，从未进入 Cookery 的原生回调仍不可追溯；`World.isChunkLoaded` 也不证明区块处于原生 block-ticking 状态。Folia 的实际 RegionScheduler 执行、区块卸载／边界转移和原生破坏取消语义仍须在稳定实服窗口验证，因此这不是完整的支撑丢失覆盖证明。
 
 ## 可核对的输入与限制
 

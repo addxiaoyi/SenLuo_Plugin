@@ -214,6 +214,10 @@ public final class SourceCropSupportRecovery implements Listener, AutoCloseable 
     static void scheduleCurrent(World world, BlockPos pos) {
         ImmutableBlockState state = CraftEngineBlocks.getCustomBlockState(world.getBlockAt(pos.x(), pos.y(), pos.z()));
         if (!isCrop(state) || state.behavior().getFirst(SourceCropBehavior.class) == null) return;
+        // The bounded region queue is the primary dispatch channel; native scheduling covers a full queue.
+        var owner = KaleidoscopeCookeryPlugin.instance();
+        var checks = owner == null ? null : owner.sourceCropSupportChecks();
+        if (checks != null && checks.schedule(world, pos, state.owner().value().id(), 1)) return;
         Object rawState = state.customBlockState().minecraftState();
         var ceWorld = BukkitWorldManager.instance().getWorld(world.getUID());
         if (ceWorld != null) LevelAccessorProxy.INSTANCE.scheduleTick$0(ceWorld.minecraftWorld(),

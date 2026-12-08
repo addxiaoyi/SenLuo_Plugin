@@ -71,6 +71,7 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
     private BaoziThrowListener baoziThrows;
     private SteamerTransientBlockListener steamerTransients;
     private volatile CeResourceReadGate sourceCropReadGate;
+    private volatile net.kaleidoscope.cookery.block.behavior.SourceCropSupportChecks sourceCropSupportChecks;
     private SourceCropSupportRecovery sourceCropSupportRecovery;
 
     public SourceCropSupportRecovery sourceCropSupportRecovery() { return sourceCropSupportRecovery; }
@@ -108,6 +109,9 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
         sourceCropReadGate = new CeResourceReadGate(craftEngine.resourceOperations(),
                 () -> isEnabled() && !craftEngine.isDisabled() && !craftEngine.isStopping()
                         && !craftEngine.isEnabling() && !craftEngine.isReloading());
+        var supportChecks = new net.kaleidoscope.cookery.block.behavior.SourceCropSupportChecks();
+        getServer().getPluginManager().registerEvents(supportChecks, this);
+        sourceCropSupportChecks = supportChecks;
         sourceCropSupportRecovery = new SourceCropSupportRecovery(this, sourceCropReadGate);
         getServer().getPluginManager().registerEvents(sourceCropSupportRecovery, this);
         sourceCropSupportRecovery.start();
@@ -172,6 +176,8 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        var supportChecks = sourceCropSupportChecks;
+        if (supportChecks != null) supportChecks.close();
         CeResourceReadGate readGate = sourceCropReadGate;
         if (readGate != null) readGate.invalidate();
         if (sourceCropSupportRecovery != null) sourceCropSupportRecovery.close();
@@ -310,6 +316,10 @@ public final class KaleidoscopeCookeryPlugin extends JavaPlugin {
     }
 
     public CeResourceReadGate sourceCropReadGate() { return sourceCropReadGate; }
+
+    public net.kaleidoscope.cookery.block.behavior.SourceCropSupportChecks sourceCropSupportChecks() {
+        return sourceCropSupportChecks;
+    }
 
     public static CeResourceReadGate.Guard tryEnterSourceCropResources() {
         KaleidoscopeCookeryPlugin plugin = instance();

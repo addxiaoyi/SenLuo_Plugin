@@ -96,6 +96,7 @@ dependencies {
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
     testImplementation("net.momirealms:craft-engine-core:${craftEngineVersion}")
     testImplementation("net.momirealms:craft-engine-bukkit:${craftEngineVersion}")
+    testRuntimeOnly("net.momirealms:craft-engine-bukkit-proxy:${craftEngineVersion}")
     testRuntimeOnly('io.netty:netty-all:4.1.100.Final')
     // CE's published APIs omit relocated classes used by Player method signatures.
     testRuntimeOnly("maven.modrinth:craftengine:${craftEngineVersion}")
@@ -150,8 +151,9 @@ tasks.named('test') {
     // Load Mockito's supported premain agent with the test JVM. Dynamic
     // attachment otherwise starts an extra external JVM and can fail before
     // the first mock is initialized on constrained hosts.
+    def mockitoAgentFiles = configurations.mockitoAgent
     jvmArgumentProviders.add({ ->
-        ["-javaagent:${configurations.mockitoAgent.singleFile.absolutePath}"]
+        ["-javaagent:${mockitoAgentFiles.singleFile.absolutePath}"]
     } as org.gradle.process.CommandLineArgumentProvider)
     systemProperty 'file.encoding', 'UTF-8'
     dependsOn(tasks.named('shadowJar'))
