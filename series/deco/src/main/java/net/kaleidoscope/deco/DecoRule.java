@@ -4,7 +4,26 @@ import net.kaleidoscope.series.ItemIds;
 import java.util.List;
 
 public record DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
-                       boolean pending, boolean consume, List<String> drops) {
+                       boolean pending, boolean consume, List<String> drops, Eat eat) {
+    public record Sound(String sound, String category, double volume, double chance) {}
+    public record Effect(String effect, int seconds, int amplifier, boolean hideParticles, double chance) {}
+    public record Advancement(String advancement, String criterion, List<String> requiresEffects) {}
+    /** Meal function data: sounds, potion effects with chances, and parsed advancements kept for a later batch. */
+    public record Eat(List<Sound> sounds, List<Effect> effects, List<Advancement> advancements) {
+        public Eat {
+            sounds = sounds == null ? List.of() : List.copyOf(sounds);
+            effects = effects == null ? List.of() : List.copyOf(effects);
+            advancements = advancements == null ? List.of() : List.copyOf(advancements);
+            for (Sound sound : sounds) ItemIds.require(sound.sound());
+            for (Effect effect : effects) ItemIds.require(effect.effect());
+        }
+    }
+
+    public DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds,
+                    boolean pending, boolean consume, List<String> drops) {
+        this(inputs, wand, sneak, target, sounds, pending, consume, drops, null);
+    }
+
     public DecoRule {
         inputs = List.copyOf(inputs); sounds = List.copyOf(sounds);
         drops = drops == null ? List.of() : List.copyOf(drops);
@@ -20,7 +39,7 @@ public record DecoRule(List<String> inputs, boolean wand, int sneak, String targ
     }
 
     DecoRule(List<String> inputs, boolean wand, int sneak, String target, List<String> sounds, boolean pending) {
-        this(inputs, wand, sneak, target, sounds, pending, false, List.of());
+        this(inputs, wand, sneak, target, sounds, pending, false, List.of(), null);
     }
 
     boolean matches(String held, boolean sneaking, java.util.function.Predicate<String> tag) {

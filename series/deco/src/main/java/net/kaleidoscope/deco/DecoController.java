@@ -70,6 +70,34 @@ final class DecoController extends InteractiveFurniture {
         if (rule.pending()) { player.sendMessage("这件家具的特殊事件尚未移植，当前状态已保留。"); return; }
         if (!rule.target().isEmpty() && !transition(player, rule)) return;
         for (String sound : rule.sounds()) location().getWorld().playSound(location(), sound.replace("kaleidoscope:", "kdeco_kaleidoscope:"), SoundCategory.BLOCKS, 1, 1);
+        if (rule.eat() != null) eat(player, rule.eat());
+    }
+
+    /** Runs meal sounds and effects on the player's own region thread while holding the CE read gate. */
+    private void eat(Player player, DecoRule.Eat eat) {
+        deco.onPlayer(player, () -> {
+            try (var guard = deco.tryEnterResources()) {
+                if (guard == null || !player.isOnline()) return;
+                var random = ThreadLocalRandom.current();
+                for (DecoRule.Sound sound : eat.sounds()) {
+                    if (random.nextDouble() >= sound.chance()) continue;
+                    SoundCategory category = switch (sound.category()) {
+                        case "ambient" -> SoundCategory.AMBIENT;
+                        case "block" -> SoundCategory.BLOCKS;
+                        default -> SoundCategory.PLAYERS;
+                    };
+                    player.getWorld().playSound(player.getLocation(), sound.sound(), category, (float) sound.volume(), 1);
+                }
+                for (DecoRule.Effect effect : eat.effects()) {
+                    if (random.nextDouble() >= effect.chance()) continue;
+                    var type = org.bukkit.Registry.EFFECT.get(NamespacedKey.fromString(effect.effect()));
+                    if (type == null) throw new IllegalStateException("Unknown meal effect: " + effect.effect());
+                    player.addPotionEffect(new org.bukkit.potion.PotionEffect(type, effect.seconds() * 20,
+                            effect.amplifier(), false, !effect.hideParticles(), true));
+                }
+                // Advancements stay parsed in the catalog; granting waits for the user's A/B decision.
+            }
+        });
     }
 
     private boolean transition(Player player, DecoRule rule) {

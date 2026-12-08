@@ -43,6 +43,57 @@ def function_sounds(files: dict[str, bytes], name: str) -> list[str]:
     return sounds
 
 
+MEAL_PREFIX = "kaleidoscope_meals:effect/eat/"
+MEAL_OPEN = {"pearl_meal", "slime_ball_meal"}
+CHANCE = r'execute if predicate \{"?condition"?:"random_chance",chance:([0-9.]+)\} run '
+
+
+def meal_effects(files: dict[str, bytes], name: str) -> dict:
+    """Convert a pinned meal function into sounds, potion effects, chances and advancements."""
+    if name.removeprefix(MEAL_PREFIX) in MEAL_OPEN:
+        raise ValueError(f"Function has additional behavior: {name}")
+    namespace, path = name.split(":", 1)
+    suffix = f"/data/{namespace}/function/{path}.mcfunction"
+    matches = [content for file, content in files.items() if re.match(r"src/[^/]+/data/", file) and file.endswith(suffix)]
+    if len(matches) != 1:
+        raise ValueError(f"Unresolved function: {name}")
+    eat = {"sounds": [], "effects": [], "advancements": []}
+    for line in matches[0].decode("utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        chance = 1.0
+        match = re.match(CHANCE, line)
+        if match:
+            chance = float(match[1])
+            line = line[match.end():]
+        if line.startswith("playsound "):
+            parts = line.split()
+            sound = parts[1] if ":" in parts[1] else "minecraft:" + parts[1]
+            # Layout: playsound <sound> <category> <targets> [x y z] [volume]
+            volume = float(parts[7]) if len(parts) > 7 else 1.0
+            eat["sounds"].append({"sound": sound, "category": parts[2], "volume": volume, "chance": chance})
+            continue
+        effect = re.fullmatch(r"(?:execute as @a\[tag=dc_click_temp\] run effect give @s|effect give @a\[tag=dc_click_temp\]) "
+                              r"([a-z_]+) ([0-9]+) ([0-9]+)( true)?", line)
+        if effect:
+            eat["effects"].append({"effect": "minecraft:" + effect[1], "seconds": int(effect[2]),
+                                   "amplifier": int(effect[3]), "hideParticles": bool(effect[4]), "chance": chance})
+            continue
+        grant = re.fullmatch(r"advancement grant @a\[tag=dc_click_temp\] only ([a-z_:/]+) ([a-z_]+)", line)
+        if grant and chance == 1.0:
+            eat["advancements"].append({"advancement": grant[1], "criterion": grant[2], "requiresEffects": []})
+            continue
+        conditional = re.fullmatch(r'execute as @a\[tag=dc_click_temp\] if predicate \{"condition":"entity_properties",entity:"this",'
+                                   r'predicate:\{effects:\{(.+)\}\}\} run advancement grant @s only ([a-z_:/]+)', line)
+        if conditional and chance == 1.0:
+            required = ["minecraft:" + effect for effect in re.findall(r"([a-z_]+):\{duration:[0-9]+\}", conditional[1])]
+            eat["advancements"].append({"advancement": conditional[2], "criterion": "", "requiresEffects": required})
+            continue
+        raise ValueError(f"Function has additional behavior: {name}")
+    return eat
+
+
 def tulip_drops(files: dict[str, bytes]) -> list[str]:
     source_bytes = files.get(TULIP_LOOT_FILE)
     if source_bytes is None:
@@ -150,6 +201,10 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                     if function in ("kaleidoscope:bar/events/counter_stool/switch_to_short/trans",
                                     "kaleidoscope:bar/events/counter_stool/switch_to_tall/trans"):
                         rule["sounds"].append("minecraft:entity.copper_golem.step")
+                    elif function.startswith(MEAL_PREFIX):
+                        if rule.get("eat"):
+                            raise ValueError("Multiple meal effects in one interaction")
+                        rule["eat"] = meal_effects(files, function)
                     else:
                         rule["sounds"].extend(function_sounds(files, function))
                 elif kind == "sound":
@@ -174,7 +229,7 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                 if len(flatten(event)) != 1 or sorted(rule["inputs"]) != sorted(tulip_drops(files)):
                     raise ValueError("Unrecognized tulip board placement transition")
                 rule["consume"] = True
-            if rule["target"] or rule["sounds"]:
+            if rule["target"] or rule["sounds"] or rule.get("eat"):
                 converted.append(rule)
         except ValueError as error:
             if not custom_tag:
@@ -183,6 +238,7 @@ def rules(definition: dict, files: dict[str, bytes], pending: list[str], index: 
                 rule["pending"] = True
                 rule.pop("consume", None)
                 rule.pop("drops", None)
+                rule.pop("eat", None)
                 converted.append(rule)
             pending.append(f"Interaction action pending: {error}")
     return converted

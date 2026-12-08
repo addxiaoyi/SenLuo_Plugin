@@ -26,9 +26,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:apple_platter_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -41,9 +61,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:apple_platter_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -56,9 +96,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:apple_platter_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -71,9 +131,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:apple_platter_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -483,9 +563,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:berry_platter_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 0,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -498,9 +598,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:berry_platter_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 0,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -513,9 +633,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:berry_platter_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 0,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -528,9 +668,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:berry_platter_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 0,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -558,9 +718,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_fish_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "braised_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -573,9 +759,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_fish_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "braised_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -588,9 +800,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_fish_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "braised_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -603,9 +841,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_fish_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "braised_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -633,9 +897,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_pork_ribs_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "braised_pork_ribs",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -648,9 +938,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_pork_ribs_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "braised_pork_ribs",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -663,9 +979,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_pork_ribs_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "braised_pork_ribs",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -678,9 +1020,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:braised_pork_ribs_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "braised_pork_ribs",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -708,9 +1076,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:brown_mushroom_pot_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "brown_mushroom_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -723,9 +1117,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:brown_mushroom_pot_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "brown_mushroom_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -753,9 +1173,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:candied_potato_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "candied_potato",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -768,9 +1214,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:candied_potato_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "candied_potato",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -783,9 +1255,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:candied_potato_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "candied_potato",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -1077,9 +1575,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:cold_roasted_meat_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "cold_roasted_meat",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -1092,9 +1616,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:cold_roasted_meat_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "cold_roasted_meat",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -1107,9 +1657,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:cold_roasted_meat_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "cold_roasted_meat",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -1177,9 +1753,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:crimson_fungus_pot_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "crimson_fungus_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -1192,9 +1794,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:crimson_fungus_pot_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "crimson_fungus_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8425,9 +9053,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dongpo_pork_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "dongpo_pork",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8440,9 +9100,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dongpo_pork_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "dongpo_pork",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8455,9 +9147,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dongpo_pork_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "dongpo_pork",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8485,9 +9209,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dough_drop_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "dough_drop_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8500,9 +9250,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dough_drop_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "dough_drop_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8515,9 +9291,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:dough_drop_soup_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "dough_drop_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8569,9 +9371,42 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_eyes_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:weakness",
+                "seconds": 4,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_eyes",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8584,9 +9419,42 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_eyes_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:weakness",
+                "seconds": 4,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_eyes",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8599,9 +9467,42 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_eyes_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:weakness",
+                "seconds": 4,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_eyes",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8614,9 +9515,42 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_eyes_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:weakness",
+                "seconds": 4,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_eyes",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8644,9 +9578,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_pie_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8659,9 +9619,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_pie_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8674,9 +9660,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_pie_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8689,9 +9701,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fondant_pie_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "fondant_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8719,9 +9757,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:four_joy_meatball_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "four_joy_meatball_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8734,9 +9798,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:four_joy_meatball_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "four_joy_meatball_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8749,9 +9839,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:four_joy_meatball_soup_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "four_joy_meatball_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8764,9 +9880,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:four_joy_meatball_soup_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "four_joy_meatball_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8794,9 +9936,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fried_spring_roll_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "fried_spring_roll",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8809,9 +9977,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fried_spring_roll_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "fried_spring_roll",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8824,9 +10018,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:fried_spring_roll_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "fried_spring_roll",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -8854,9 +10074,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:frogspawn_jelly_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -8869,9 +10109,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:frogspawn_jelly_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -8884,9 +10144,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:frogspawn_jelly_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -9086,9 +10366,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -9101,9 +10420,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -9116,9 +10474,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -9131,9 +10528,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -9146,9 +10582,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_5",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -9161,9 +10636,48 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:golden_salad_6",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:absorption",
+                "seconds": 60,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "golden_salad",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11467,9 +12981,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:knight_steak_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "knight_steak",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11482,9 +13028,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:knight_steak_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "knight_steak",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11497,9 +13075,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:knight_steak_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "knight_steak",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11512,9 +13122,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:knight_steak_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "knight_steak",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11608,9 +13250,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:melon_platter_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -11623,9 +13285,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:melon_platter_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -11638,9 +13320,29 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:melon_platter_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": []
+          }
         }
       ]
     },
@@ -11725,9 +13427,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_amethyst_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:block.amethyst_block.chime",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_amethyst",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11740,9 +13480,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_amethyst_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:block.amethyst_block.chime",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_amethyst",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11755,9 +13533,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_amethyst_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:block.amethyst_block.chime",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_amethyst",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11785,9 +13601,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_flame_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_on_fire",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_flame",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11800,9 +13654,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_flame_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_on_fire",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_flame",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11815,9 +13707,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_flame_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_on_fire",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_flame",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11845,9 +13775,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_ice_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_freeze",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_ice",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11860,9 +13828,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_ice_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_freeze",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_ice",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11875,9 +13881,47 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:mutton_ice_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.hurt_freeze",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "mutton_ice",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11905,9 +13949,66 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:meal_plate",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:ambient.cave",
+                "category": "ambient",
+                "volume": 0.5,
+                "chance": 0.8
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 0,
+                "hideParticles": true,
+                "chance": 1.0
+              },
+              {
+                "effect": "minecraft:hunger",
+                "seconds": 30,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 0.2
+              },
+              {
+                "effect": "minecraft:nausea",
+                "seconds": 30,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 0.2
+              },
+              {
+                "effect": "minecraft:weakness",
+                "seconds": 30,
+                "amplifier": 0,
+                "hideParticles": false,
+                "chance": 0.2
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/unlucky",
+                "criterion": "",
+                "requiresEffects": [
+                  "minecraft:hunger",
+                  "minecraft:nausea",
+                  "minecraft:weakness"
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -11920,9 +14021,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:numbing_spicy_chicken_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "numbing_spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11935,9 +14062,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:numbing_spicy_chicken_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "numbing_spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11950,9 +14103,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:numbing_spicy_chicken_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "numbing_spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11980,9 +14159,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:oil_splashed_fish_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "oil_splashed_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -11995,9 +14200,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:oil_splashed_fish_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "oil_splashed_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12010,9 +14241,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:oil_splashed_fish_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "oil_splashed_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12025,9 +14282,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:oil_splashed_fish_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "oil_splashed_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12040,9 +14323,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:oil_splashed_fish_5",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "oil_splashed_fish",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12162,9 +14471,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:red_mushroom_pot_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "red_mushroom_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12177,9 +14512,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:red_mushroom_pot_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "red_mushroom_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12275,9 +14636,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_desert_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12290,9 +14682,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_desert_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12305,9 +14728,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_desert_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12320,9 +14774,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_desert_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_desert",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12350,9 +14835,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_end_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12365,9 +14881,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_end_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12380,9 +14927,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_end_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12395,9 +14973,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_end_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_end",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12425,9 +15034,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_nether_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12440,9 +15080,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_nether_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12455,9 +15126,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_nether_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12470,9 +15172,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_nether_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_nether",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12500,9 +15233,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_snow_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12515,9 +15279,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_snow_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12530,9 +15325,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_snow_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12545,9 +15371,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_snow_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_snow",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12575,9 +15432,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_tundra_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12590,9 +15478,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_tundra_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12605,9 +15524,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_tundra_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12620,9 +15570,40 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:sashimi_tundra_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              },
+              {
+                "advancement": "kaleidoscope:cookery/difference",
+                "criterion": "sashimi_tundra",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12772,9 +15753,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_blood_stew_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 5,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_blood_stew",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12787,9 +15794,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_blood_stew_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 5,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_blood_stew",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12802,9 +15835,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_blood_stew_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 5,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_blood_stew",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12832,9 +15891,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_chicken_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12847,9 +15938,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_chicken_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12862,9 +15985,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_chicken_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12877,9 +16032,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_chicken_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.player.burp",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "spicy_chicken",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12907,9 +16094,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_rabbit_head_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_rabbit_head",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12922,9 +16135,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_rabbit_head_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_rabbit_head",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12937,9 +16176,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:spicy_rabbit_head_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 4,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "spicy_rabbit_head",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12967,9 +16232,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:stargazy_pie_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.ghast.ambient",
+                "category": "block",
+                "volume": 1.0,
+                "chance": 0.05
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "stargazy_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12982,9 +16279,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:stargazy_pie_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.ghast.ambient",
+                "category": "block",
+                "volume": 1.0,
+                "chance": 0.05
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "stargazy_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -12997,9 +16326,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:stargazy_pie_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.ghast.ambient",
+                "category": "block",
+                "volume": 1.0,
+                "chance": 0.05
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "stargazy_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13012,9 +16373,41 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:stargazy_pie_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              },
+              {
+                "sound": "minecraft:entity.ghast.ambient",
+                "category": "block",
+                "volume": 1.0,
+                "chance": 0.05
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 1,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "stargazy_pie",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13458,9 +16851,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:warped_fungus_pot_soup_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "warped_fungus_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13473,9 +16892,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:warped_fungus_pot_soup_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.drink",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 3,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/imperial_banquet",
+                "criterion": "warped_fungus_pot_soup",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13503,9 +16948,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:yakitori_1",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "yakitori",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13518,9 +16989,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:yakitori_2",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "yakitori",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13533,9 +17030,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:yakitori_3",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "yakitori",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },
@@ -13548,9 +17071,35 @@
           "inputs": [],
           "wand": false,
           "sneak": -1,
-          "target": "",
+          "target": "kaleidoscope_deco:yakitori_4",
           "sounds": [],
-          "pending": true
+          "pending": false,
+          "eat": {
+            "sounds": [
+              {
+                "sound": "minecraft:entity.generic.eat",
+                "category": "player",
+                "volume": 1.0,
+                "chance": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "effect": "minecraft:saturation",
+                "seconds": 1,
+                "amplifier": 2,
+                "hideParticles": true,
+                "chance": 1.0
+              }
+            ],
+            "advancements": [
+              {
+                "advancement": "kaleidoscope:cookery/solitary_gourmet",
+                "criterion": "yakitori",
+                "requiresEffects": []
+              }
+            ]
+          }
         }
       ]
     },

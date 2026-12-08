@@ -4,6 +4,18 @@
 
 合并保留了前一交付批次的厨房服务端实现：带料蒸笼、便当袋、八仙桌、长凳、悬挂串、稻草人与垃圾桶的状态、恢复、回收和资源检查。相关客户端、跨区／卸载、保护和完整真人流程仍按对应检查点保持 OPEN。
 
+## 2026-12-08 Deco 食用效果组移植
+
+Deco 导入报告 pending 从 179 条降到 143 条，本批移出食用效果 36 条。`series/tools/deco_interactions.py` 新增 `meal_effects` 解析器，把 `kaleidoscope_meals:effect/eat/*` 函数里的音效（含坐标写法的音量）、药水效果、`random_chance` 概率和成就命令转成结构化 `eat` 数据，并写入 catalog.json。`DecoRule` 增加 `Eat`／`Sound`／`Effect`／`Advancement` 记录，旧的 8 参数构造器继续保留。家具状态变化仍走 `DecoController` 原有的 region 线程流程。音效和药水效果通过 `onPlayer` 在玩家所属 region 线程执行，全程持有 `tryEnterResources()` 读门。
+
+以下三项保持 OPEN，等用户决定：
+
+- 成就授予：catalog 已保存解析好的成就数据，Java 端暂时跳过授予。可选 A 导出 `kaleidoscope:cookery/*` 成就定义后授予，或 B 留到后续批次。
+- pearl_meal 传送：pearl_meal、chorus_eggs、chrous_platter 三条都调用 `pearl_meal/tp`（4 格范围 `spreadplayers`），所以继续留在 pending。实现时改用 `teleportAsync`。
+- slime_ball_meal：使用 200 tick 计分板计时，到时执行 `effects/slime_ball_meal`，继续留在 pending。
+
+剩余：交互、组件和谓词 71 条，overlay 72 条。导入命令使用仓库 `.venv` 的 Python（需要 nbtlib）。
+
 ## 2026-12-08 酒馆资源读门接入
 
 系列 common 新增 `SeriesResourceGate`，基于 CraftEngine `resourceOperations()` 共享一份读取 lease，状态机与 Cookery `CeResourceReadGate` 一致（提交 9845b48）。`SeriesPlugin` 启用后发布首个代际，停用时先调用 `invalidate()`；`SeriesResourceReloadListener` 在 CE 重载时先关闭准入，再在全局调度器上等待 `isReloading()` 结束后重新发布，超过 30 秒记录 severe 日志。各模块通过 `tryEnterResources()` 取得 guard。
