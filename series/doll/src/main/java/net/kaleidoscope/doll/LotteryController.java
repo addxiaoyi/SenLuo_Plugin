@@ -26,6 +26,7 @@ public final class LotteryController extends InteractiveFurniture {
     private int ticks;
     private boolean outputFailed;
     private boolean delivering;
+    private final LotteryAnimation animation = new LotteryAnimation(this);
 
     public LotteryController(Furniture furniture, DollPlugin plugin) {
         super(furniture, plugin);
@@ -55,7 +56,32 @@ public final class LotteryController extends InteractiveFurniture {
             changed();
             return true;
         })) return;
-        location().getWorld().playSound(location(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1, 2);
+        location().getWorld().playSound(location(), Sound.BLOCK_LARGE_AMETHYST_BUD_PLACE, 1, 1);
+        animate();
+    }
+
+    @Override public void gatherElements(java.util.function.Consumer<net.momirealms.craftengine.core.entity.furniture.element.FurnitureElement> elements) {
+        elements.accept(animation);
+    }
+
+    @Override public void onLoad() { if (pending != null) animate(); }
+    @Override public void onPlace(net.momirealms.craftengine.core.entity.player.Player player) { onLoad(); }
+
+    /** Runs on the lottery region thread: display update plus the stage effects. */
+    private void animate() {
+        animation.render(ticks, tier, dolls.catalog().tokens().get(tier));
+        var world = location().getWorld();
+        var effect = location().add(0, 1.2, 0);
+        if (ticks >= LotteryAnimation.INSERT_END) {
+            if (ticks % 4 == 0) {
+                world.spawnParticle(org.bukkit.Particle.WAX_ON, effect, 3, 0.15, 0.1, 0.15, 0);
+                world.spawnParticle(org.bukkit.Particle.WAX_OFF, effect, 3, 0.15, 0.1, 0.15, 0);
+            }
+        } else if (ticks >= LotteryAnimation.SPIN_END) {
+            if (ticks % 5 == 0) world.playSound(location(), Sound.UI_BUTTON_CLICK, 0.6f, 1.4f);
+        } else if (ticks > 0 && ticks % 3 == 0) {
+            world.spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, location().add(0, 0.9, 0), 4, 0.25, 0.2, 0.25, 0);
+        }
     }
 
     @Override public <T extends FurnitureController> FurnitureTicker<T> createFurnitureTicker() {
@@ -64,7 +90,7 @@ public final class LotteryController extends InteractiveFurniture {
 
     private void tick() {
         if (!operational() || !furniture().isValid() || isInteracting() || delivering || pending == null || outputFailed) return;
-        if (ticks > 0) { ticks--; changed(); return; }
+        if (ticks > 0) { ticks--; changed(); animate(); return; }
         delivering = true;
         org.bukkit.entity.Item drop = null;
         boolean committed = false;
@@ -80,6 +106,7 @@ public final class LotteryController extends InteractiveFurniture {
             pending = null;
             changed();
             committed = true;
+            animation.clear();
             location().getWorld().playSound(location(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1, 1);
         } catch (RuntimeException exception) {
             outputFailed = true;

@@ -16,7 +16,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.List;
 
 public final class GiftBoxes implements Listener {
-    private static final List<String> BOXES = List.of("kaleidoscope_doll:green_doll_gift_box",
+    static final List<String> BOXES = List.of("kaleidoscope_doll:green_doll_gift_box",
             "kaleidoscope_doll:yellow_doll_gift_box", "kaleidoscope_doll:purple_doll_gift_box");
     private final DollPlugin plugin;
     private final NamespacedKey dollKey;
